@@ -556,6 +556,7 @@ const GLOS={
   nu_senales:['Señales de energía baja','Marcadores del reloj que empeoran cuando el cuerpo recibe menos energía de la que gasta: VFC, pulso en reposo, preparación, Body Battery y sueño.','Verde: normal · amarillo: vigilar · rojo: en alerta. No diagnostican nada: el estrés, el sueño corto o una gripe las mueven igual. Si varias siguen en rojo semanas, coméntalo con tu nutricionista o médico.'],
   nu_largas:['Combustible en sesiones largas','Para cada sesión larga, lo que indica tu plan por hora: hasta 1 h 15 solo agua; de 1 h 15 a 2 h, 30 g de carbohidrato, 500 ml y 300 mg de sodio por hora; más de 2 h, 60 g, 500 a 700 ml y 500 mg.','Un gel suele tener 20 a 30 g de carbohidrato. Sudor: lo que estima el reloj que perdiste; si es mucho más que lo que tomaste, bebe más en la próxima.'],
   nu_consulta:['Preguntas para la consulta','Preguntas que salen de cruzar tu plan con los datos del reloj, para llevarlas a tu nutricionista.','Se actualizan solas con tus datos.'],
+  nu_meta:['Meta de peso','Tu peso de cada día (lo anotas arriba) frente a la meta y al ritmo recomendado: 0,25 a 0,5 kg por semana.','Línea punteada: el ritmo recomendado (0,35 kg por semana). Franja: la meta. Bajar más de 0,7 kg por semana hace perder músculo y energía; el plan te avisará para que comas más. El peso sube y baja con el agua y el ciclo: mira la tendencia de varias semanas, no un día.'],
   nu_reparto:['Reparto por comidas','Cómo repartir las porciones del día en 4 comidas.','Son valores de referencia para tu peso y el día que elegiste arriba. Puedes mover porciones entre comidas.'],
   nu_mujer:['Temas propios de una corredora','Lo que más cambia la nutrición de una corredora: hierro, calcio, vitamina D y el ciclo menstrual como señal de energía.','Que la regla falte o se vuelva irregular al entrenar más no es normal: es la señal más clara de energía baja. Consúltalo con un médico.'],
   rutinas:['Rutina recomendada','Se elige cada día cruzando tu preparación, el plan de tu entrenador (hoy y mañana), si ya corriste y cuántos días llevas sin hacer fuerza.','Fuerza en días de calidad o sin carrera, nunca el día antes de series o tirada larga · Estiramiento después de cada carrera · Movilidad si la preparación está bajo 25. Puedes abrir cualquier otra rutina con los botones.'],
@@ -1682,7 +1683,7 @@ function fuerzaPanel(panel){
   const chipR=k=>{const [t,c]=TIPO_RUT[RUTINAS[k].tipo];return `<span class="etq" style="--c:var(${c})">${t}</span>`;};
   const hero=document.createElement('article');hero.className='tarjeta ancha fz-hoy';
   hero.innerHTML=`<div class="fz-hoy-txt"><div class="fz-pre">Hoy te recomiendo${ayuda('rutinas')}</div><h3>${RUTINAS[R.k].nombre}</h3>
-    <p class="exp">${R.txt}</p><p class="fz-porque"><b>Por qué:</b> ${R.porque.join(' · ')}.</p>${RUTINAS[R.k].tipo==='fuerza'?`<p class="fz-porque"><b>Después:</b> ${INV?'unos 20 a 25 g de proteína en la hora siguiente.':(NUT?'1 scoop de proteína y la creatina, como dice tu plan; si entrenas en la tarde, el snack de la tarde es obligatorio.':'unos 25 a 30 g de proteína en la hora siguiente.')} Más en la pestaña Nutrición.</p>`:''}
+    <p class="exp">${R.txt}</p><p class="fz-porque"><b>Por qué:</b> ${R.porque.join(' · ')}.</p>${RUTINAS[R.k].tipo==='fuerza'?`<p class="fz-porque"><b>Después:</b> ${INV?'unos 20 a 25 g de proteína en la hora siguiente.'+(enDeficit()?' Mientras bajas de peso, estas 2 sesiones de fuerza son las que protegen tu músculo: no te las saltes.':''):(NUT?'1 scoop de proteína y la creatina, como dice tu plan; si entrenas en la tarde, el snack de la tarde es obligatorio.':'unos 25 a 30 g de proteína en la hora siguiente.')} Más en la pestaña Nutrición.</p>`:''}
     <div class="fz-acc"><button type="button" class="fz-btn" data-ver="${R.k}">Ver la rutina · ${RUTINAS[R.k].min} min</button>${R.ademas.map(k=>`<button type="button" class="fz-btn sec" data-ver="${k}">Además: ${RUTINAS[k].corto} · ${RUTINAS[k].min} min</button>`).join('')}</div></div>
     <div class="fz-hoy-dib">${DOO.svg(EJ[lista(R.k).ej[0].id])}</div>`;
   panel.appendChild(hero);
@@ -1714,7 +1715,12 @@ const NUT=D.nutricion||null, PERF=D.invitada||{};
 // Equivalencias medias de una porción de la lista de intercambios (estimación: cada alimento varía)
 const POR={c:{g:18,kcal:80},p:{g:7,kcal:50},g:{g:5,kcal:45}}, VERD_KCAL=80;
 const pesoRef=()=>INV?(PERF.peso||55):((NUT&&NUT.peso)||70);
-const pesoKg=()=>{const v=parseFloat(leer('peso',''));return v>=35&&v<=150?v:pesoRef();};
+const pesosLog=()=>{try{return JSON.parse(leer('pesos','{}'))||{}}catch(e){return {}}};
+const pesoKg=()=>{if(INV){const L=pesosLog(),f=Object.keys(L).sort();if(f.length)return L[f[f.length-1]];}const v=parseFloat(leer('peso',''));return v>=35&&v<=150?v:pesoRef();};
+/* Meta de peso (solo invitada): déficit moderado los días suaves, comida completa los días exigentes */
+const META=INV&&Array.isArray(PERF.meta)?PERF.meta:null;
+const enDeficit=()=>!!META&&pesoKg()>META[1]+0.3;
+const CHO_DEF={descanso:[2.5,3],fuerza:[3,4],suave:[3.5,4.5],fuerte:[5,7],largo:[7,10]};
 const masaMagra=()=>!INV&&NUT&&NUT.grasa_kg?pesoKg()-NUT.grasa_kg:null;
 const TIPOS_DIA={
   descanso:{t:'Descanso',cho:[3,4],pro:[1.4,1.6]},
@@ -1746,7 +1752,8 @@ function planDia(tipo){let mn={c:0,p:0,g:0},mx={c:0,p:0,g:0};
   if(tipo==='fuerte'||tipo==='largo')mx.c+=1;
   return {mn,mx};}
 const kcalPor=x=>x.c*POR.c.kcal+x.p*POR.p.kcal+x.g*POR.g.kcal+VERD_KCAL;
-const necesidad=(tipo,peso=pesoKg())=>{const T=TIPOS_DIA[tipo];return {cho:T.cho.map(v=>Math.round(v*peso/5)*5),pro:T.pro.map(v=>Math.round(v*peso/5)*5),gra:[Math.round(.8*peso),Math.round(1.2*peso)]};};
+const necesidad=(tipo,peso=pesoKg())=>{const T=TIPOS_DIA[tipo],d=enDeficit(),cho=d?CHO_DEF[tipo]:T.cho,pro=d?[1.8,2.2]:T.pro,gra=d?[.8,1]:[.8,1.2];
+  const N={cho:cho.map(v=>Math.round(v*peso/5)*5),pro:pro.map(v=>Math.round(v*peso/5)*5),gra:gra.map(v=>Math.round(v*peso))};N.kcal=[0,1].map(i=>Math.round((4*N.cho[i]+4*N.pro[i]+9*N.gra[i])/50)*50);return N;};
 const DURANTE=(NUT&&NUT.durante)||[{hasta:75,c:0,l:'',na:0},{hasta:120,c:30,l:'500 ml',na:300},{hasta:1e9,c:60,l:'500 a 700 ml',na:500}];
 const combustible=min=>{const r=DURANTE.find(x=>min<=x.hasta)||DURANTE[DURANTE.length-1],h=min/60;return {...r,h,tot:Math.round(r.c*h/5)*5,naTot:Math.round(r.na*h/50)*50};};
 const leerJ=(k)=>{try{return JSON.parse(leer(k,'{}'))||{}}catch(e){return {}}};
@@ -1774,9 +1781,9 @@ function selectorInvitada(panel){
   const el=document.createElement('article');el.className='tarjeta ancha nu-dia';
   el.innerHTML=`<h3>¿Qué tienes hoy?${ayuda('nu_dia')}</h3><p class="exp">Elige lo que vas a entrenar hoy y mañana: la rutina y la comida se ajustan a eso.</p>
     ${selDia('dia_hoy',leer('dia_hoy','descanso'),'Hoy')}${selDia('dia_man',leer('dia_man','descanso'),'Mañana')}
-    <label class="nu-peso">Tu peso <input type="number" inputmode="decimal" min="35" max="150" step="0.5" value="${pesoKg()}"> kg</label>`;
+    <label class="nu-peso">Tu peso de hoy <input type="number" inputmode="decimal" min="35" max="150" step="0.5" value="${pesoKg()}"> kg</label>`;
   el.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const k=b.parentElement.dataset.sel;guardar(k,b.dataset.v);if(k==='dia_hoy')guardar('min_hoy','');const y=scrollY;render();scrollTo(0,y);});
-  el.querySelector('input').addEventListener('change',e=>{const v=parseFloat(e.target.value);if(v>=35&&v<=150){guardar('peso',v);const y=scrollY;render();scrollTo(0,y);}});
+  el.querySelector('input').addEventListener('change',e=>{const v=parseFloat(e.target.value);if(v>=35&&v<=150){guardar('peso',v);const L=pesosLog();L[hoyLocal]=v;guardar('pesos',JSON.stringify(L));const y=scrollY;render();scrollTo(0,y);}});
   panel.appendChild(el);
 }
 
@@ -1805,11 +1812,12 @@ function nutricionPanel(panel){
   const notas=[];
   if(H.man==='largo')notas.push(NUT&&NUT.previo_largo||'Mañana tienes sesión larga: suma 1 porción de carbohidrato en la cena.');
   if(!INV&&(H.tipo==='fuerte'||H.tipo==='largo'))notas.push('Día fuerte: tu plan permite 1 porción extra de carbohidrato y los dos snacks.');
+  if(INV&&enDeficit())notas.unshift(H.tipo==='fuerte'||H.tipo==='largo'?'<b>Hoy no recortes:</b> los días exigentes se come completo, para rendir y recuperarte. El déficit se hace en los días suaves.':'<b>Día de déficit suave:</b> menos carbohidrato que un día normal y más proteína, para bajar de peso sin perder músculo.');
   hoy.innerHTML=`<div class="fz-pre">Hoy${ayuda('nu_hoy')}</div><h3>Día de ${T.t.toLowerCase()}${H.fz&&H.tipo!=='fuerza'?' + fuerza':''}</h3>
-    <p class="exp">${INV?`Para ${n0(peso)} kg`:`Con ${n1(peso)} kg${H.ses?` y ${H.ses.hecha?'lo que hiciste':'lo que tienes en el plan'}: ${H.ses.t} (${hm(H.ses.min/60)})`:''}`}, lo que pide el día según las guías de nutrición deportiva:</p>
+    <p class="exp">${INV?`Para ${n1(peso)} kg`:`Con ${n1(peso)} kg${H.ses?` y ${H.ses.hecha?'lo que hiciste':'lo que tienes en el plan'}: ${H.ses.t} (${hm(H.ses.min/60)})`:''}`}, lo que pide el día según las guías de nutrición deportiva${INV?` (unas ${n0(N.kcal[0])}–${n0(N.kcal[1])} kcal)`:''}:</p>
     <div class="nu-macros">${filas}</div>${notas.length?`<p class="lectura">${notas.join(' ')}</p>`:''}${bloqueMomentos(H)}`;
   panel.appendChild(hoy);
-  if(INV){invitadaComidas(panel,N);invitadaGuia(panel);return;}
+  if(INV){if(META)invitadaMeta(panel);invitadaComidas(panel,N);invitadaGuia(panel);return;}
 
   /* 2 · Registro rápido + suplementos */
   const reg=document.createElement('article');reg.className='tarjeta nu-reg';
@@ -1901,6 +1909,33 @@ function nutricionPanel(panel){
   panel.appendChild(con);
 }
 
+function invitadaMeta(panel){
+  const L=pesosLog(),f=Object.keys(L).sort(),pa=pesoKg(),ini=f.length?L[f[0]]:PERF.peso,fIni=f[0]||hoyLocal,falta=Math.max(0,pa-META[1]);
+  const media=(a,b)=>{const v=f.filter(x=>x>sumarDias(hoyLocal,-b)&&x<=sumarDias(hoyLocal,-a)).map(x=>L[x]);return v.length?v.reduce((s,x)=>s+x,0)/v.length:null;};
+  const m1=media(0,7),m2=media(7,14),ritmo=m1!=null&&m2!=null?m2-m1:null;  // kg por semana (positivo = baja)
+  const sem=[Math.ceil(falta/0.5),Math.ceil(falta/0.25)];
+  let est;
+  if(!enDeficit())est=['bien','<b>Llegaste a tu meta.</b> Ahora toca mantener: la comida vuelve a la normal (sin déficit) y la fuerza sigue igual.'];
+  else if(ritmo==null)est=['neutro','Pésate 2 o 3 veces por semana, en ayunas y al levantarte. Con dos semanas de registros te digo si vas al ritmo correcto.'];
+  else if(ritmo>0.7)est=['serio',`Bajas ${n1(ritmo)} kg por semana: <b>más rápido de lo recomendado</b>. Suma 1 o 2 porciones de carbohidrato al día; tan rápido se pierde músculo y energía.`];
+  else if(ritmo>=0.15)est=['bien',`Bajas ${n1(ritmo)} kg por semana: buen ritmo. Sigue así.`];
+  else est=['aviso','La balanza casi no se movió esta semana. Es normal 1 o 2 semanas (agua, ciclo menstrual): no recortes más. Si siguen 3 semanas igual, revisa que las porciones se cumplan.'];
+  const el=document.createElement('article');el.className='tarjeta ancha nu-meta';
+  el.innerHTML=`<h3>Tu meta: ${META[0]}–${META[1]} kg${ayuda('nu_meta')}</h3>
+    <div class="nu-macros"><div class="nu-macro"><span>Hoy</span><b>${n1(pa)} kg</b><small>empezaste en ${n1(ini)} kg</small></div>
+    <div class="nu-macro"><span>Te falta</span><b>${n1(falta)} kg</b><small>${falta?`a 0,25–0,5 kg por semana: ${sem[0]} a ${sem[1]} semanas`:'¡meta cumplida!'}</small></div>
+    <div class="nu-macro"><span>Ritmo</span><b>${ritmo==null?'—':signo(-ritmo,1,' kg')}<small> /semana</small></b><small>media de 7 días frente a la semana anterior</small></div></div>
+    <p class="lectura" data-st="${est[0]}">${est[1]}</p><div class="lienzo"><canvas></canvas></div>`;
+  panel.appendChild(el);
+  const fin=sumarDias(fIni,Math.max(7*Math.ceil((ini-META[1])/0.35),28)),eti=[];for(let d=fIni;d<=fin;d=sumarDias(d,1))eti.push(d);
+  nuevo(el.querySelector('canvas'),{type:'line',data:{labels:eti.map(fCorta),datasets:[
+    {label:'Meta',data:eti.map(()=>META[0]),borderWidth:0,pointRadius:0,pointHitRadius:0},
+    {label:'Meta',data:eti.map(()=>META[1]),borderWidth:0,pointRadius:0,pointHitRadius:0,backgroundColor:lavar(css('--s2'),.25),fill:'-1'},
+    {label:'Ritmo recomendado',data:eti.map(d=>Math.max(META[1],ini-0.35*entre(fIni,d)/7)),borderColor:css('--s3'),borderDash:[5,4],borderWidth:1.5,pointRadius:0},
+    {label:'Tu peso',data:eti.map(d=>L[d]??null),borderColor:css('--s1'),backgroundColor:css('--s1'),spanGaps:true,pointRadius:3.5,tension:.25}]},
+    options:{scales:ejes({y:{suggestedMin:META[0]-1,suggestedMax:ini+0.5,ticks:{callback:v=>v+' kg'}}}),interaction:{mode:'index',intersect:false},
+      plugins:{tooltip:{filter:i=>i.datasetIndex>1&&i.raw!=null,callbacks:{title:i=>fLarga(eti[i[0].dataIndex]),label:i=>` ${i.dataset.label}: ${n1(i.raw)} kg`}}}}});
+}
 /* Página invitada: reparto por comidas, guía general y temas propios de una corredora */
 function invitadaComidas(panel,N){
   const el=document.createElement('article');el.className='tarjeta ancha';
@@ -1919,7 +1954,8 @@ function invitadaGuia(panel){
     <li><b>Tu ciclo como señal.</b> Si la regla se vuelve irregular o desaparece al entrenar más, es la señal más clara de que comes menos de lo que gastas. Consúltalo con un médico, no es normal.</li>
     <li><b>Hambre en la semana antes de la regla.</b> Es normal tener más apetito: el cuerpo gasta un poco más. Come.</li>
     <li><b>Proteína repartida.</b> Unos 20 a 25 g en cada comida (3 o 4 al día) rinden más que todo junto en la cena.</li>
-    <li><b>No entrenes en ayunas lo exigente.</b> Series, cuestas o más de 1 h: come algo antes.</li></ul>
+    <li><b>No entrenes en ayunas lo exigente.</b> Series, cuestas o más de 1 h: come algo antes.</li>
+    ${META?`<li><b>Cuándo frenar el déficit.</b> Si la regla se atrasa o falta, si duermes peor, si estás cansada todo el día, si te lesionas o si tus tiempos empeoran: vuelve a comer lo normal (sin déficit) y consúltalo. Bajar de peso no vale una lesión.</li>`:''}</ul>
     <p class="aviso-nu">Es una guía general armada con las recomendaciones de nutrición deportiva, no un plan personal. Para ajustarlo a ti, lo ideal es una consulta con una nutricionista deportiva.</p>`;
   panel.appendChild(el);
 }
