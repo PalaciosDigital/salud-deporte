@@ -341,6 +341,13 @@ html.v-inv .doo .esterilla{fill:#f6c9d4}
 @media (prefers-color-scheme:dark){html.v-inv:where(:not([data-theme="light"])) .doo{--cp:#f0a3b6;--atr:#6b3346;--piel:#f0a3b6}}
 html.v-inv #candado form{border:0;border-radius:24px;box-shadow:0 2px 4px rgba(110,20,48,.06),0 18px 40px rgba(140,29,64,.14)}
 html.v-inv #candado button{background:linear-gradient(135deg,#8c1d40,#b03a5b);color:#fff}
+.nu-dias{display:flex;flex-wrap:wrap;margin:4px 0 10px}.nu-dias button{display:flex;flex-direction:column;align-items:center;line-height:1.15;min-width:52px}.nu-dias small{font-size:11px;opacity:.75}
+.nu-menu-dia{font-size:var(--t-epi);color:var(--tinta2);margin:0 0 10px}
+.nu-platos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.nu-platos>div{background:var(--plano);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;font-size:var(--t-epi)}
+.nu-platos span{font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:12px;color:var(--tinta2)}.nu-platos b{font-size:var(--t-base);line-height:1.3}
+.nu-platos b.tx{font-size:var(--t-epi);font-weight:500;line-height:1.5}.nu-platos ul{margin:4px 0;padding-left:1.1em;line-height:1.45}
+.nu-otro{margin-top:auto;align-self:flex-start;font:inherit;font-size:12px;font-weight:600;border:0;border-radius:999px;padding:5px 11px;background:var(--superficie);color:var(--s1);box-shadow:inset 0 0 0 1.5px var(--eje);cursor:pointer}
 /* ===== Porciones (solo invitada) ===== */
 .po-platos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:8px 0}
 .po-platos figure{margin:0;background:var(--plano);border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -583,6 +590,7 @@ const GLOS={
   po_lista:['Lista de equivalencias','Alimentos que aportan más o menos lo mismo: 1 línea = 1 porción del grupo.','Carbohidrato ≈ 15–20 g · proteína ≈ 7 g · grasa ≈ 5 g por porción. Todo medido cocido.'],
   po_ejemplos:['Ejemplos','Platos armados con las porciones de un día de gimnasio.','Úsalos como idea: cambia cualquier alimento por otro del mismo grupo de la lista.'],
   po_errores:['Errores comunes','Lo que más hace que las porciones se pasen sin darte cuenta.','Casi siempre son el aceite, las salsas, las bebidas y repetir carbohidrato en el mismo plato.'],
+  nu_menu:['Menú de la semana','Un plato sugerido para cada comida de cada día. Se sortea al azar cada lunes y no repite plato en la semana.','Toca un día para ver su menú. «Otra opción» cambia solo ese plato (se guarda en este dispositivo). Las cenas antes de un día exigente evitan legumbres y llevan carbohidrato fácil de digerir.'],
   nu_reparto:['Reparto por comidas','Cómo repartir las porciones del día en 4 comidas.','Son valores de referencia para tu peso y el día que elegiste arriba. Puedes mover porciones entre comidas.'],
   nu_mujer:['Para cuidarte','Lo que más cambia la nutrición de una mujer que entrena: hierro, calcio, vitamina D y el ciclo menstrual como señal de energía.','Que la regla falte o se vuelva irregular al entrenar más no es normal: es la señal más clara de energía baja. Consúltalo con un médico.'],
   rutinas:['Rutina recomendada','Se elige cada día cruzando tu preparación, el plan de tu entrenador (hoy y mañana), si ya corriste y cuántos días llevas sin hacer fuerza.','Fuerza en días de calidad o sin carrera, nunca el día antes de series o tirada larga · Estiramiento después de cada carrera · Movilidad si la preparación está bajo 25. Puedes abrir cualquier otra rutina con los botones.'],
@@ -1850,6 +1858,7 @@ function nutricionPanel(panel){
     <p class="exp">${INV?`Para ${n1(peso)} kg`:`Con ${n1(peso)} kg${H.ses?` y ${H.ses.hecha?'lo que hiciste':'lo que tienes en el plan'}: ${H.ses.t} (${hm(H.ses.min/60)})`:''}`}, lo que pide el día según las guías de nutrición deportiva${INV?` (unas ${n0(N.kcal[0])}–${n0(N.kcal[1])} kcal)`:''}:</p>
     <div class="nu-macros">${filas}</div>${notas.length?`<p class="lectura">${notas.join(' ')}</p>`:''}${bloqueMomentos(H)}`;
   panel.appendChild(hoy);
+  menuPanel(panel);
   if(INV){if(META)invitadaMeta(panel);invitadaComidas(panel,N);invitadaGuia(panel);return;}
 
   /* 2 · Registro rápido + suplementos */
@@ -2064,6 +2073,97 @@ function porcionesPanel(panel){
     <li><b>Si te quedas con hambre,</b> primero más verduras y proteína, no más carbohidrato.</li>
     <li><b>No te obsesiones con exactitud.</b> Lo que cuenta es la semana, no un plato perfecto.</li></ul>`;
   panel.appendChild(f);
+}
+
+/* ---------- Menú semanal rotativo: se sortea cada lunes (azar con semilla: estable toda la semana), sin repetir plato ---------- */
+const semilla=str=>{let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19;}
+  return ()=>{h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);return ((h^=h>>>16)>>>0)/4294967296;};};
+const barajar=(n,clave)=>{const r=semilla(clave),a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+let menuDia=null;
+// Banco de la página invitada. Cantidad: [tipo, factor, singular, plural] → puño, palma, unidades (u), divisor (div) o gramos (g)
+const PAL=f=>['palma',0,f],PUN=f=>['puno',0,f];
+const MENU_INV={
+  desayuno:[
+    {t:'Huevos revueltos con tomate y cebolla, con pan integral',p:['u',1,'huevo','huevos'],c:['u',1,'rebanada de pan integral','rebanadas de pan integral'],g:'¼ de aguacate',v:'tomate y cebolla en el huevo'},
+    {t:'Avena cocida con canela y yogur griego',c:['u',2,'cucharada de avena','cucharadas de avena'],p:['u',2,'cucharada de yogur griego','cucharadas de yogur griego'],g:'1 cucharada de chía',v:'frutos rojos encima'},
+    {t:'Tortilla de claras con espinaca y tortillas de maíz',p:['u',3,'clara','claras'],c:['u',1,'tortilla de maíz','tortillas de maíz'],g:'¼ de aguacate',v:'espinaca y champiñones'},
+    {t:'Bolón de verde al horno con huevo',c:['div',3,'verde','verdes'],p:['u',1,'huevo','huevos'],g:'1 cucharadita de aceite',v:'tomate en rodajas'},
+    {t:'Yogur griego con granola y fruta',p:['u',2,'cucharada de yogur griego','cucharadas de yogur griego'],c:['u',2,'cucharada de granola (o fruta)','cucharadas de granola (o fruta)'],g:'10 almendras',v:'fresas o moras'},
+    {t:'Pancakes de avena, banano y huevo',c:['u',2,'cucharada de avena','cucharadas de avena'],p:['u',1,'huevo','huevos'],g:'2 cucharaditas de mantequilla de maní',v:'frutos rojos'},
+    {t:'Mote pillo ligero (mote con huevo y cebolla)',c:PUN('mote'),p:['u',1,'huevo','huevos'],g:'1 cucharadita de aceite',v:'cebolla blanca y cilantro'},
+    {t:'Sánduche de pan integral con pavo y queso',c:['u',1,'rebanada de pan integral','rebanadas de pan integral'],p:['g',30,'pavo y queso bajos en grasa'],g:'¼ de aguacate',v:'lechuga y tomate'}],
+  almuerzo:[
+    {t:'Pollo a la plancha con arroz integral',p:PAL('pollo a la plancha'),c:PUN('arroz integral'),g:'¼ de aguacate',v:'ensalada de lechuga, tomate y pepino'},
+    {t:'Pescado al horno con papa',p:PAL('pescado'),c:['u',1,'papa mediana','papas medianas'],g:'1 cucharadita de aceite de oliva',v:'vainitas y zanahoria al vapor'},
+    {t:'Seco de pollo con arroz',p:PAL('pollo sin piel'),c:PUN('arroz'),g:'¼ de aguacate',v:'ensalada de tomate y cebolla'},
+    {t:'Menestra de lenteja con carne a la plancha',p:PAL('carne magra'),c:PUN('lenteja y arroz, mitad y mitad'),g:'¼ de aguacate',v:'ensalada verde'},
+    {t:'Ceviche de camarón con choclo',p:PAL('camarón'),c:PUN('choclo'),g:'¼ de aguacate',v:'cebolla, tomate y pimiento del ceviche'},
+    {t:'Bowl de quinoa con atún',p:PAL('atún en agua'),c:PUN('quinoa'),g:'1 cucharadita de aceite de oliva',v:'pepino, tomate, pimiento y hojas verdes'},
+    {t:'Tallarín integral con pollo y verduras',p:PAL('pollo'),c:PUN('tallarín integral cocido'),g:'1 cucharadita de aceite de oliva',v:'brócoli, zucchini y pimiento salteados'},
+    {t:'Estofado de carne con camote',p:PAL('carne magra'),c:PUN('camote'),g:'1 cucharadita de aceite',v:'zanahoria y vainitas en el estofado'}],
+  merienda:[
+    {t:'Yogur griego con fruta y almendras',p:['u',2,'cucharada de yogur griego','cucharadas de yogur griego'],c:['u',1,'fruta','frutas'],g:'10 almendras'},
+    {t:'Galletas de arroz con queso fresco',c:['u',3,'galleta de arroz','galletas de arroz'],p:['g',30,'queso fresco'],g:'10 maníes'},
+    {t:'Batido de proteína con banano',p:['u',1,'cucharada de proteína en polvo','cucharadas de proteína en polvo'],c:['u',1,'banano pequeño','bananos pequeños'],g:'1 cucharadita de mantequilla de maní'},
+    {t:'Huevo duro con fruta',p:['u',1,'huevo duro','huevos duros'],c:['u',1,'fruta','frutas'],g:'10 almendras'},
+    {t:'Tostada integral con mantequilla de maní y leche',c:['u',1,'tostada integral','tostadas integrales'],p:['u',1,'taza de leche descremada','tazas de leche descremada'],g:'2 cucharaditas de mantequilla de maní'},
+    {t:'Canguil con yogur bebible',c:['u',3,'taza de canguil sin mantequilla','tazas de canguil sin mantequilla'],p:['u',1,'yogur bebible light','yogures bebibles light'],g:'10 almendras'}],
+  cena:[
+    {t:'Tortilla de huevo con verduras y pan integral',p:['u',1,'huevo (o 3 claras)','huevos (o 3 claras por huevo)'],c:['u',1,'rebanada de pan integral','rebanadas de pan integral'],g:'¼ de aguacate',v:'espinaca, champiñones y pimiento'},
+    {t:'Pescado a la plancha con camote al horno',p:PAL('pescado'),c:PUN('camote'),g:'1 cucharadita de aceite de oliva',v:'ensalada verde'},
+    {t:'Tacos de pollo con pico de gallo',p:PAL('pollo desmechado'),c:['u',1,'tortilla de maíz','tortillas de maíz'],g:'¼ de aguacate',v:'pico de gallo y lechuga'},
+    {t:'Crema de zapallo con pollo y tostadas',p:PAL('pollo'),c:['u',1,'tostada integral','tostadas integrales'],g:'1 cucharadita de aceite de oliva',v:'crema de zapallo sin crema de leche'},
+    {t:'Salteado de pollo o tofu con brócoli y arroz',p:PAL('pollo o tofu'),c:PUN('arroz'),g:'1 cucharadita de aceite',v:'brócoli y zanahoria'},
+    {t:'Ensalada tibia de atún, papa y vainitas',p:PAL('atún en agua'),c:['u',1,'papa mediana','papas medianas'],g:'1 cucharadita de aceite de oliva',v:'vainitas, tomate y lechuga'},
+    {t:'Arepa de maíz con pollo',p:PAL('pollo desmechado'),c:['u',1,'arepa pequeña','arepas pequeñas'],g:'¼ de aguacate',v:'ensalada'},
+    {t:'Sopa de verduras con pollo y papa',p:PAL('pollo'),c:['u',1,'papa mediana','papas medianas'],g:'1 cucharadita de aceite',v:'sopa de verduras'}]};
+const cantidad=(q,n)=>{const [k,f,s,pl]=q,v=k==='u'?n*f:k==='div'?n/f:0;
+  if(k==='palma'){const x=n/3;return `${medio(x)} ${x>1.25?'palmas':'palma'} de ${s}`;}
+  if(k==='puno'){const x=n/2;return `${medio(x)} ${x>1.25?'puños':'puño'} de ${s}`;}
+  if(k==='g')return `${n*f} g de ${s}`;
+  return `${medio(v)} ${v>1.25?pl:s}`;};
+// Tope realista por alimento (en porciones); lo que sobra pasa a un segundo alimento
+const TOPE={avena:3,'yogur griego':4,clara:2,'tortilla de maíz':3,verde:3,'proteína en polvo':3,leche:1,canguil:1,'yogur bebible':1,banano:1};
+const tope=q=>{if(q[0]==='palma'||q[0]==='puno')return 99;if(q[0]==='g')return 3;const k=Object.keys(TOPE).find(x=>q[2].includes(x));return k?TOPE[k]:2;};
+const P2={desayuno:['u',2,'cucharada de yogur griego','cucharadas de yogur griego'],merienda:['u',2,'cucharada de yogur griego','cucharadas de yogur griego'],almuerzo:['g',30,'queso fresco'],cena:['g',30,'queso fresco']};
+const C2={desayuno:['u',1,'fruta','frutas'],merienda:['u',1,'fruta','frutas'],almuerzo:['u',1,'fruta de postre','frutas de postre'],cena:['u',1,'fruta de postre','frutas de postre']};
+const partir=(q,n,q2)=>{if(q2&&q2[2]===q[2])q2=q[0]==='u'&&/yogur/.test(q[2])?['g',30,'queso fresco']:PUN('arroz o quinoa');const a=Math.min(n,tope(q)),r=n-a;return [cantidad(q,a),...(r>0?[cantidad(q2,r)]:[])];};
+const DIAS_SEM=['Lunes','Martes','Miércoles','Jueves','Viernes','Sábado','Domingo'];
+const otros=()=>leerJ('menu_otro');
+function elegir(pool,comida,i,f,filtro,clave=comida){
+  const n=pool.length,perm=barajar(n,`${D.vista}|${lunes(hoyLocal)}|${comida}`),off=otros()[f+'_'+clave]||0;
+  let k=(i+off)%n;if(filtro)for(let t=0;t<n&&!filtro(pool[perm[k]]);t++)k=(k+1)%n;return pool[perm[k]];}
+function tipoDiaMenu(f){
+  if(INV)return f===hoyLocal?diaHoy().tipo:'fuerza';
+  if(f===hoyLocal)return diaHoy().tipo;
+  if(f<hoyLocal)return tipoDeActs(ACTS.filter(a=>a.f===f));
+  return tipoDePlan((D.plan||[]).filter(p=>p.f===f));}
+function menuPanel(panel){
+  const lun=lunes(hoyLocal),dias=[...Array(7)].map((_,i)=>sumarDias(lun,i));if(!menuDia||!dias.includes(menuDia))menuDia=hoyLocal;
+  const i=dias.indexOf(menuDia),tipo=tipoDiaMenu(menuDia),manana=tipoDiaMenu(sumarDias(menuDia,1));
+  const ETQ=INV?{fuerza:'gimnasio',descanso:'descanso',suave:'correr hasta 1 h',fuerte:'correr más de 1 h',largo:'correr más de 1 h'}:{descanso:'descanso',fuerza:'fuerza',suave:'rodaje suave',fuerte:'calidad o 1 a 2 h',largo:'más de 2 h'};
+  let comidas,notas=[];
+  if(INV){const R=repartoDia(necesidad(tipo)),K=['desayuno','almuerzo','merienda','cena'];
+    comidas=R.map((m,j)=>{const o=elegir(MENU_INV[K[j]],K[j],i,menuDia);return {k:K[j],t:m.t,plato:o.t,items:[...partir(o.c,m.c,C2[K[j]]),...partir(o.p,m.p,P2[K[j]]),o.g,...(o.v?[`${o.v} (libre)`]:[])]};});
+    if(menuDia!==hoyLocal)notas.push('Cantidades para un día de gimnasio. Ese día, elige en «¿Qué tienes hoy?» y se ajustan.');}
+  else{const M=NUT.menu||{},exigente=manana==='fuerte'||manana==='largo';
+    const nombres={desayuno:'Desayuno',snack1:'Snack de media mañana',almuerzo:'Almuerzo',snack2:'Snack de la tarde',cena:'Cena'};
+    comidas=['desayuno','snack1','almuerzo','snack2','cena'].filter(k=>(M[k.startsWith('snack')?'snack':k]||[]).length).map(k=>{const pool=M[k.startsWith('snack')?'snack':k];
+      const sn=k.startsWith('snack'),o=elegir(pool,sn?'snack':k,sn?2*i+(k==='snack2'?1:0):i,menuDia,k==='cena'&&exigente?x=>x.blanco:null,k);return {k,t:nombres[k]+(k.startsWith('snack')&&!(tipo==='fuerte'||tipo==='largo')?' · opcional':''),plato:o.t||o,items:[]};});
+    if(exigente)notas.push(`Mañana tienes ${ETQ[manana]}: cena con carbohidrato blanco y sin legumbres, para digerir bien.`);
+    if(manana==='largo')notas.push('Antes de la sesión larga, tu plan suma 1 porción de carbohidrato hoy.');
+    if(tipo==='fuerte'||tipo==='largo')notas.push('Día fuerte: haz los dos snacks y, si te quedas con hambre, 1 porción más de carbohidrato.');}
+  const el=document.createElement('article');el.className='tarjeta ancha nu-menu';el.id='nu-menu';
+  el.innerHTML=`<h3>Menú de la semana${ayuda('nu_menu')}</h3><p class="exp">${INV?'Platos sorteados para esta semana con tus porciones':'Las opciones de tu plan, sorteadas para esta semana'}: cambian cada lunes y no se repiten en la semana. Si un plato no te provoca, toca «Otra opción».</p>
+    <div class="seg nu-dias">${dias.map((f,j)=>`<button type="button" data-dia="${f}" aria-pressed="${f===menuDia}">${DIAS_SEM[j].slice(0,3)}<small>${+f.slice(8)}</small></button>`).join('')}</div>
+    <p class="nu-menu-dia"><b>${DIAS_SEM[i]} ${fCorta(menuDia)}</b>${menuDia===hoyLocal?' · hoy':''} · día de ${ETQ[tipo]||tipo}</p>
+    <div class="nu-platos">${comidas.map(c=>`<div><span>${c.t}</span><b class="${c.items.length?'':'tx'}">${c.plato}</b>${c.items.length?`<ul>${c.items.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}<button type="button" class="nu-otro" data-otro="${c.k}">↻ Otra opción</button></div>`).join('')}</div>
+    ${notas.length?`<p class="lectura">${notas.join(' ')}</p>`:''}`;
+  el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.classList.contains('info'))return;
+    if(b.dataset.dia)menuDia=b.dataset.dia;
+    else if(b.dataset.otro){const all=otros(),k=menuDia+'_'+b.dataset.otro;all[k]=(all[k]||0)+1;Object.keys(all).filter(x=>x.slice(0,10)<sumarDias(hoyLocal,-14)).forEach(x=>delete all[x]);guardar('menu_otro',JSON.stringify(all));}
+    else return;const y=scrollY;render();scrollTo(0,y);});
+  panel.appendChild(el);
 }
 
 /* ---------- render ---------- */
