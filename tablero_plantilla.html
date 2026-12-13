@@ -273,7 +273,7 @@ h1,#candado h1{font-size:var(--t-h1);line-height:var(--lh-h1);font-weight:700;le
 .v-atleta .info:hover,.v-atleta .info[aria-expanded="true"]{background:var(--s1);color:#fff;transform:scale(1.08)}
 
 /* ===== Fuerza y movilidad (solo atleta) ===== */
-.fz-hoy{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px;align-items:center;background:linear-gradient(135deg,rgba(42,120,214,.10),rgba(27,175,122,.08)),var(--superficie)!important}
+.fz-hoy{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:center;background:linear-gradient(135deg,rgba(42,120,214,.10),rgba(27,175,122,.08)),var(--superficie)!important}
 .fz-pre{font-size:var(--t-epi);text-transform:uppercase;letter-spacing:.06em;color:var(--tinta2);font-weight:600;display:flex;align-items:center}
 .fz-hoy h3{font-size:var(--t-h2)!important;line-height:1.15!important;margin:4px 0 6px!important}
 .fz-hoy h3::before{display:none!important}
@@ -297,28 +297,36 @@ h1,#candado h1{font-size:var(--t-h1);line-height:var(--lh-h1);font-weight:700;le
 .etq{width:9px;height:9px;border-radius:50%;background:var(--c);font-size:0;flex:none}
 .fz-cab{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px 16px}
 .fz-ejs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.fz-ej{display:grid;grid-template-columns:200px minmax(0,1fr);gap:14px;background:var(--plano);border-radius:16px;padding:12px;align-items:start}
-.fz-dib{position:relative;background:var(--superficie);border-radius:12px;background-image:radial-gradient(var(--grilla) 1px,transparent 1.2px);background-size:12px 12px}
-.fz-n{position:absolute;top:6px;left:8px;width:22px;height:22px;border-radius:50%;background:var(--tinta);color:var(--superficie);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.fz-ej{display:flex;flex-direction:column;gap:12px;background:var(--plano);border-radius:16px;padding:12px}
+.fz-dib{position:relative;background:var(--superficie);border-radius:12px;padding:8px 10px 4px}
+.fz-n{position:absolute;top:8px;right:10px;width:22px;height:22px;border-radius:50%;background:var(--tinta);color:var(--superficie);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center}
 .fz-tx h4{margin:2px 0 4px;font-size:var(--t-base);line-height:1.3}
 .fz-dosis{display:table;font-size:var(--t-epi);font-weight:700;background:var(--lavado);border-radius:6px;padding:2px 8px;margin-bottom:6px}
 .fz-tx ul{margin:0;padding-left:1.1em;font-size:var(--t-epi);line-height:1.45;color:var(--tinta)}
 .fz-tx li{margin-bottom:3px}
 .fz-pq{margin:6px 0 0;font-size:var(--t-epi);line-height:1.4;color:var(--tinta2);font-style:italic}
 .fz-aviso{font-size:var(--t-epi);color:var(--tenue);margin:14px 0 4px}
-.fz-dib svg,.fz-hoy-dib svg{display:block;width:100%;height:auto}
-.fz-dib svg .cuerpo,.fz-hoy-dib svg .cuerpo{fill:none;stroke:var(--tinta);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
-.fz-dib svg .atras,.fz-hoy-dib svg .atras{stroke:var(--tenue)}
-.fz-dib svg .cabeza,.fz-hoy-dib svg .cabeza{fill:var(--superficie);stroke:var(--tinta);stroke-width:3}
-.fz-dib svg .zona,.fz-hoy-dib svg .zona{fill:none;stroke:var(--s2);stroke-width:9;stroke-linecap:round;opacity:.45}
-.fz-dib svg .prop,.fz-hoy-dib svg .prop{fill:none;stroke:var(--eje);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.fz-dib svg .relleno,.fz-hoy-dib svg .relleno{fill:var(--lavado)}
-.fz-dib svg .esterilla,.fz-hoy-dib svg .esterilla{stroke:var(--q300);stroke-width:4;opacity:.6}
-.fz-dib svg .trama,.fz-hoy-dib svg .trama{stroke:var(--eje);stroke-width:1.2;fill:none}
-.fz-dib svg .prop-din,.fz-hoy-dib svg .prop-din{fill:none;stroke:var(--s1);stroke-width:2.6;stroke-linecap:round}
-.fz-dib svg .suelo,.fz-hoy-dib svg .suelo{stroke:var(--eje);stroke-width:1.6;stroke-dasharray:5 4;stroke-linecap:round}
+.doo{display:block;width:100%;height:auto;--cp:#30557f;--atr:#9db4cc;--piel:#30557f}
+@media (prefers-color-scheme:dark){.v-atleta:where(:not([data-theme="light"])) .doo{--cp:#8fb6e3;--atr:#3e5873;--piel:#8fb6e3}}
+.doo .cpo,.doo .atr,.doo .fant,.doo .zona{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.doo .cpo{stroke:var(--cp)} .doo .atr{stroke:var(--atr)} .doo .cab{fill:var(--piel)}
+.doo .fant{stroke:var(--tinta);opacity:.10} .doo .cab.fant,.doo circle.fant{fill:var(--tinta);stroke:none;opacity:.10}
+.doo .zona{stroke:#f07a3e}
+.doo .suelo{stroke:var(--eje);stroke-width:1.5}
+.doo .mueble rect,.doo .mueble circle{fill:#b9a58a}
+.doo .cajon{fill:#d8cdbd;stroke:#b9a58a;stroke-width:1.5}
+.doo .pared{fill:var(--lavado);stroke:var(--eje);stroke-width:1}
+.doo .esterilla{fill:#9ec5f4;opacity:.8}
+.doo .mancuerna rect{fill:#3b3b3b}
+.doo .barra circle{fill:#3b3b3b}.doo .barra .eje{fill:#bdbdbd}
+.doo .cable{stroke:#7a7a7a;stroke-width:1.2;fill:none}.doo .agarre{fill:#3b3b3b}
+.doo .banda{stroke:#1baf7a;stroke-width:2.2;fill:none;stroke-linecap:round}
+.doo .flecha{fill:none;stroke:#1c5cab;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:3.5 3}.doo .flecha.punta{stroke-dasharray:none}
+.doo .rot{font:600 7.5px system-ui,sans-serif;fill:var(--tinta2)}
+.doo .sep{stroke:var(--grilla);stroke-width:1;stroke-dasharray:2 3}
+.doo.uno{max-width:52%;margin:0 auto}
 @media (max-width:1000px){.fz-ejs{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:767px){.fz-hoy{grid-template-columns:minmax(0,1fr)}.fz-hoy-dib{order:-1;max-width:200px}.fz-metas{grid-template-columns:repeat(2,minmax(0,1fr))}.fz-ej{grid-template-columns:minmax(0,1fr)}.fz-dib{max-width:320px}}
+@media (max-width:767px){.fz-hoy{grid-template-columns:minmax(0,1fr)}.fz-hoy-dib{order:-1}.fz-metas{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.v-atleta *{animation:none!important;transition:none!important}}
 @media (max-width:767px){.v-atleta .anillo{width:48px;height:48px}.v-atleta .pestanas{scrollbar-width:none}.v-atleta .pestanas button{padding:7px 12px}.v-atleta .valoracion{padding:18px}
   .v-atleta .barra{padding-top:6px}.v-atleta .periodo{padding:6px 0 8px;flex-wrap:nowrap}.v-atleta .periodo>span{display:none}.v-atleta .seg button{padding:5px 9px}}
@@ -1148,7 +1156,9 @@ function stravaPanel(panel){
    Dibujos propios: figuras de palitos con cinemática inversa; cada ejercicio tiene dos poses y el SVG se anima entre ellas.
    Enfoque: corredor con gimnasio completo; prioridad tobillo, pantorrilla, Aquiles y espalda baja. */
 const DOO=(()=>{
-  const L={tor:26,cab:8,br1:13,br2:12,pi1:21,pi2:20,pie:7};
+  /* Ilustración plana con volumen (v2, 2026-12-13): extremidades gruesas y redondeadas, músculo pintado sobre el cuerpo,
+     dos cuadros (Inicio → Final) y, en el final, la posición de inicio en gris con una flecha del movimiento. */
+  const L={tor:26,cab:9,br1:13,br2:12,pi1:21,pi2:20,pie:7};
   const rad=g=>g*Math.PI/180, P=(x,y)=>[+x.toFixed(1),+y.toFixed(1)];
   const dir=(o,a,l)=>P(o[0]+Math.sin(rad(a))*l,o[1]+Math.cos(rad(a))*l);   // ángulo desde "abajo"; 90 = adelante
   function ik(o,t,l1,l2,s){const dx=t[0]-o[0],dy=t[1]-o[1];let d=Math.hypot(dx,dy)||1;const r=Math.min(d,l1+l2-.01);
@@ -1163,44 +1173,60 @@ const DOO=(()=>{
     return {h,n,c,q,eB,wB,eF,wF,kB,aB,kF,aF,tB:dir(aB,p.fB??90,L.pie),tF:dir(aF,p.fF??90,L.pie)};
   }
   const M=(...pts)=>'M'+pts.map(p=>p.join(' ')).join(' L');
-  const capas=j=>({
-    piernaB:M(j.h,j.kB,j.aB,j.tB), brazoB:M(j.n,j.eB,j.wB),
-    torso:`M${j.h.join(' ')} Q${j.q.join(' ')} ${j.n.join(' ')}`,
-    piernaF:M(j.h,j.kF,j.aF,j.tF), brazoF:M(j.n,j.eF,j.wF)});
   const mid=(a,b,f=.5)=>P(a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f);
-  const ZONAS={ // músculo resaltado
-    pantorrilla:j=>M(mid(j.kF,j.aF,.15),mid(j.kF,j.aF,.85)), pantorrillaB:j=>M(mid(j.kB,j.aB,.15),mid(j.kB,j.aB,.85)),
-    muslo:j=>M(mid(j.h,j.kF,.2),mid(j.h,j.kF,.85)), musloB:j=>M(mid(j.h,j.kB,.2),mid(j.h,j.kB,.85)),
-    lumbar:j=>M(j.h,mid(j.h,j.n,.4)), core:j=>M(mid(j.h,j.n,.15),mid(j.h,j.n,.6)), dorsal:j=>M(mid(j.h,j.n,.5),mid(j.h,j.n,.95)),
-    gluteo:j=>{const g=mid(j.h,j.kF,.12);return `M${g[0]-3} ${g[1]} a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0`;},
-    tobillo:j=>M(mid(j.kF,j.aF,.6),j.aF,j.tF)};
-  const PROPS_DIN={ // accesorios que se mueven con el cuerpo
-    mancuernas:j=>[j.wB,j.wF].map(([x,y])=>`M${x-4} ${y} L${x+4} ${y} M${x-4} ${y-2.6} L${x-4} ${y+2.6} M${x+4} ${y-2.6} L${x+4} ${y+2.6}`).join(' '),
-    mancuerna:j=>{const [x,y]=j.wF;return `M${x-4} ${y} L${x+4} ${y} M${x-4} ${y-2.6} L${x-4} ${y+2.6} M${x+4} ${y-2.6} L${x+4} ${y+2.6}`;},
-    barra:j=>{const [x,y]=j.wF;return `M${x-7} ${y} a7 7 0 1 0 14 0 a7 7 0 1 0 -14 0 M${x-1.5} ${y} L${x+1.5} ${y}`;},
-    plataforma:j=>{const [x,y]=j.tF;return `M${x-6} ${y-9} L${x+5} ${y+9}`;},
-    banda:j=>M(j.wF,j.tF)};
-  const PROPS_FIJ={
-    banco:([a,b,t])=>`<path class="prop" d="M${a} ${t} L${b} ${t} M${a+3} ${t} L${a+3} 92 M${b-3} ${t} L${b-3} 92"/>`,
-    cajon:([a,b,t])=>`<path class="prop relleno" d="M${a} 92 L${a} ${t} L${b} ${t} L${b} 92"/>`,
-    pared:([x])=>`<path class="prop" d="M${x} 4 L${x} 92"/><path class="trama" d="M${x} 12 l5 -5 M${x} 28 l5 -5 M${x} 44 l5 -5 M${x} 60 l5 -5 M${x} 76 l5 -5"/>`,
-    esterilla:([a,b])=>`<path class="prop esterilla" d="M${a} 92 L${b} 92"/>`,
-    respaldo:([x1,y1,x2,y2])=>`<path class="prop relleno" d="M${x1} ${y1} L${x2} ${y2} L${x2+12} ${y2} L${x2+12} ${y2+3} M${x2} ${y2} L${x2} 92 M${x2+10} ${y2+3} L${x2+10} 92"/>`};
-  const ani=(attr,a,b,dur)=>a===b?'':`<animate attributeName="${attr}" values="${a};${b};${a}" keyTimes="0;.5;1" dur="${dur}s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>`;
-  let n=0;
+  const ZONAS={ // músculo que trabaja, pintado encima de la extremidad: [camino, grosor]
+    pantorrilla:j=>[M(mid(j.kF,j.aF,.12),mid(j.kF,j.aF,.8)),7], pantorrillaB:j=>[M(mid(j.kB,j.aB,.12),mid(j.kB,j.aB,.8)),6.5],
+    muslo:j=>[M(mid(j.h,j.kF,.15),mid(j.h,j.kF,.85)),8.5], musloB:j=>[M(mid(j.h,j.kB,.15),mid(j.h,j.kB,.85)),8],
+    lumbar:j=>[M(mid(j.h,j.n,.06),mid(j.h,j.n,.42)),11], core:j=>[M(mid(j.h,j.n,.12),mid(j.h,j.n,.58)),11],
+    dorsal:j=>[M(mid(j.h,j.n,.45),mid(j.h,j.n,.92)),11], pecho:j=>[M(mid(j.h,j.n,.5),mid(j.h,j.n,.92)),11],
+    hombro:j=>[M(mid(j.n,j.eF,.05),mid(j.n,j.eF,.95)),7],
+    gluteo:j=>[M(j.h,mid(j.h,j.kF,.3)),10], tobillo:j=>[M(mid(j.kF,j.aF,.7),j.aF),7]};
+  const mancu=([x,y])=>`<g class="mancuerna"><rect x="${x-6}" y="${y-1.2}" width="12" height="2.4" rx="1.2"/><rect x="${x-7.5}" y="${y-4.5}" width="3.6" height="9" rx="1.4"/><rect x="${x+3.9}" y="${y-4.5}" width="3.6" height="9" rx="1.4"/></g>`;
+  const DIN={ // material que se mueve con el cuerpo
+    mancuernas:j=>mancu(j.wB)+mancu(j.wF), mancuerna:j=>mancu(j.wF),
+    barra:j=>{const [x,y]=j.wF;return `<g class="barra"><circle cx="${x}" cy="${y}" r="9"/><circle class="eje" cx="${x}" cy="${y}" r="2.2"/></g>`;},
+    cableV:j=>{const [x,y]=j.wF;return `<path class="cable" d="M${x} ${y} L${x} -8"/><rect class="agarre" x="${x-9}" y="${y-1.6}" width="18" height="3.2" rx="1.6"/>`;},
+    cableH:j=>{const [x,y]=j.wF;return `<path class="cable" d="M${x} ${y} L118 ${y}"/><rect class="agarre" x="${x-1.6}" y="${y-5}" width="3.2" height="10" rx="1.6"/>`;},
+    banda:j=>`<path class="banda" d="${M(j.wF,j.tF)}"/>`};
+  const FIJ={
+    banco:([a,b,t])=>`<g class="mueble"><rect x="${a}" y="${t}" width="${b-a}" height="5" rx="2"/><rect x="${a+4}" y="${t+5}" width="3.5" height="${92-t-5}"/><rect x="${b-7.5}" y="${t+5}" width="3.5" height="${92-t-5}"/></g>`,
+    cajon:([a,b,t])=>`<rect class="cajon" x="${a}" y="${t}" width="${b-a}" height="${92-t}" rx="2"/>`,
+    pared:([x])=>`<rect class="pared" x="${x}" y="-8" width="7" height="100"/>`,
+    esterilla:([a,b])=>`<rect class="esterilla" x="${a}" y="89.5" width="${b-a}" height="3" rx="1.5"/>`,
+    rodillo:([x,y])=>`<g class="mueble"><circle cx="${x}" cy="${y}" r="4"/></g>`,
+    placa:([x,t])=>`<g class="mueble"><rect x="${x}" y="${t}" width="5" height="${92-t}" rx="2"/></g>`};
+  function figura(j,e,fantasma){
+    const W={pierna:8.5,piernaB:8,brazo:6.5,brazoB:6,torso:13,pie:5.5};
+    const lim=(d,w,c)=>`<path class="${c}" d="${d}" stroke-width="${w}"/>`;
+    const cls=f=>fantasma?'fant':f;
+    let s=lim(M(j.h,j.kB,j.aB),W.piernaB,cls('atr'))+lim(M(j.aB,j.tB),W.pie,cls('atr'))
+      +lim(M(j.n,j.eB,j.wB),W.brazoB,cls('atr'))
+      +lim(`M${j.h.join(' ')} Q${j.q.join(' ')} ${j.n.join(' ')}`,W.torso,cls('cpo'))
+      +lim(M(j.n,mid(j.n,j.c,.5)),5,cls('cpo'))
+      +`<circle class="${cls('cab')}" cx="${j.c[0]}" cy="${j.c[1]}" r="7.5"/>`
+      +lim(M(j.h,j.kF,j.aF),W.pierna,cls('cpo'))+lim(M(j.aF,j.tF),W.pie,cls('cpo'));
+    if(!fantasma)(e.zona||[]).forEach(z=>{const [d,w]=ZONAS[z](j);s+=lim(d,w-1.5,'zona');});
+    s+=lim(M(j.n,j.eF,j.wF),W.brazo,cls('cpo'));
+    if(!fantasma&&(e.zona||[]).includes('hombro')){const [d,w]=ZONAS.hombro(j);s+=lim(d,w-1.5,'zona');}
+    return s;
+  }
+  function flecha(j0,j1){ // la articulación que más se mueve marca la flecha
+    let mejor=null,dm=0;['wF','aF','aB','tF','h','n','c'].forEach(k=>{const d=Math.hypot(j1[k][0]-j0[k][0],j1[k][1]-j0[k][1]);if(d>dm){dm=d;mejor=k;}});
+    if(dm<3.5)return '';
+    const a=j0[mejor],b=j1[mejor],dx=b[0]-a[0],dy=b[1]-a[1],L2=Math.hypot(dx,dy),ux=dx/L2,uy=dy/L2;
+    const s=P(a[0]+ux*5,a[1]+uy*5), e=P(b[0]-ux*6,b[1]-uy*6), c=P((s[0]+e[0])/2-uy*7,(s[1]+e[1])/2+ux*7);
+    const ang=Math.atan2(e[1]-c[1],e[0]-c[0]), h1=P(e[0]-Math.cos(ang-.5)*5,e[1]-Math.sin(ang-.5)*5), h2=P(e[0]-Math.cos(ang+.5)*5,e[1]-Math.sin(ang+.5)*5);
+    return `<path class="flecha" d="M${s.join(' ')} Q${c.join(' ')} ${e.join(' ')}"/><path class="flecha punta" d="M${h1.join(' ')} L${e.join(' ')} L${h2.join(' ')}"/>`;
+  }
+  function cuadro(j,e,x,rot,fant){
+    return `<g transform="translate(${x} 0)"><line class="suelo" x1="2" y1="92.5" x2="118" y2="92.5"/>${(e.fijos||[]).map(([k,v])=>FIJ[k](v)).join('')}`
+      +(fant?figura(fant,e,true)+flecha(fant,j):'')+figura(j,e,false)+(e.din||[]).map(k=>DIN[k](j)).join('')
+      +`<text class="rot" x="4" y="-1">${rot}</text></g>`;
+  }
   function svg(e){
-    const quieto=matchMedia('(prefers-reduced-motion:reduce)').matches, dur=e.dur||3.2;
-    const j0=juntas(e.p[0]), j1=juntas(e.p[1]||e.p[0]), c0=capas(j0), c1=capas(j1), id='lz'+(++n);
-    const camino=(cls,a,b)=>`<path class="${cls}" d="${a}">${quieto?'':ani('d',a,b,dur)}</path>`;
-    let s=`<svg viewBox="0 -8 120 108" role="img" aria-label="Dibujo: ${e.nombre}"><defs><filter id="${id}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="${n%7}"/><feDisplacementMap in="SourceGraphic" scale="2.2"/></filter></defs><g filter="url(#${id})">`;
-    s+=`<path class="suelo" d="M4 92.5 L116 92.5"/>`;
-    (e.fijos||[]).forEach(([k,v])=>s+=PROPS_FIJ[k](v));
-    (e.zona||[]).forEach(z=>s+=camino('zona',ZONAS[z](j0),ZONAS[z](j1)));
-    s+=camino('cuerpo atras',c0.piernaB,c1.piernaB)+camino('cuerpo atras',c0.brazoB,c1.brazoB)+camino('cuerpo',c0.torso,c1.torso)+camino('cuerpo',c0.piernaF,c1.piernaF);
-    s+=`<circle class="cabeza" r="6" cx="${j0.c[0]}" cy="${j0.c[1]}">${quieto?'':ani('cx',j0.c[0],j1.c[0],dur)+ani('cy',j0.c[1],j1.c[1],dur)}</circle>`;
-    (e.din||[]).forEach(k=>s+=camino('prop-din',PROPS_DIN[k](j0),PROPS_DIN[k](j1)));
-    s+=camino('cuerpo',c0.brazoF,c1.brazoF);
-    return s+'</g></svg>';
+    const j0=juntas(e.p[0]), j1=juntas(e.p[1]||e.p[0]);
+    if(e.sosten)return `<svg class="doo uno" viewBox="0 -10 120 110" role="img" aria-label="Dibujo: ${e.nombre}">${cuadro(j1,e,0,'Sostén la postura')}</svg>`;
+    return `<svg class="doo" viewBox="0 -10 252 110" role="img" aria-label="Dibujo: ${e.nombre}, de la posición inicial a la final">${cuadro(j0,e,0,'1 · Inicio')}<path class="sep" d="M126 8 L126 84"/>${cuadro(j1,e,132,'2 · Final',j0)}</svg>`;
   }
   return {svg};
 })();
@@ -1215,22 +1241,34 @@ const EJ={
     p:[{h:[60,51],wF:[61,76],wB:[61,76],aF:[61,90],aB:[59,90]},{h:[50,52],t:72,wF:[76,72],wB:[76,72],aF:[61,90],aB:[59,90]}],
     claves:['Rodillas apenas flexionadas y espalda neutra todo el recorrido.','Lleva la cadera atrás como cerrando una puerta con los glúteos.','Baja hasta notar tensión en los isquios, no hasta el suelo.'],
     porque:'Isquios y glúteo fuertes quitan trabajo a la espalda baja.'},
-  talonPie:{nombre:'Elevación de talones de pie',dosis:'3 × 12, subir en 1 s y bajar en 3 s',zona:['pantorrilla','pantorrillaB'],din:['mancuernas'],fijos:[['cajon',[44,76,87]]],
-    p:[{h:[60,46],wB:[59,70],wF:[62,70],aF:[60,85],aB:[58,85],fF:112,fB:112},{h:[60,40],wB:[59,64],wF:[62,64],aF:[60,79],aB:[58,79],fF:38,fB:38}],
-    claves:['Puntas en el borde de un escalón, talones en el aire.','Sube hasta quedar en puntillas y baja lento por debajo del escalón.','Rodillas estiradas: así trabaja el gemelo.'],
-    porque:'El gemelo y el Aquiles absorben hasta 6 veces tu peso en cada zancada.'},
   talonSentado:{nombre:'Elevación de talones sentado',dosis:'3 × 15, bajar en 3 s',zona:['pantorrilla'],din:['mancuerna'],fijos:[['banco',[24,52,66]],['cajon',[60,84,87]]],
     p:[{h:[40,64],t:0,wF:[64,61],wB:[62,62],aF:[66,85],aB:[64,85],fF:110,fB:110,kF:-1},{h:[40,64],t:0,wF:[64,55],wB:[62,56],aF:[66,79],aB:[64,79],fF:42,fB:42}],
     claves:['Rodillas a 90° y el peso (disco o mancuerna) sobre los muslos.','Puntas sobre un disco o escalón para ganar recorrido.','Sube y baja lento, sin rebotar.'],
     porque:'Con la rodilla flexionada trabaja el sóleo, el músculo que más protege al Aquiles.'},
-  hipThrust:{nombre:'Hip thrust',dosis:'3 × 10',zona:['gluteo'],din:['barra'],fijos:[['banco',[6,30,70]]],
-    p:[{h:[46,84],t:-55,wF:[48,80],wB:[48,80],aF:[66,90],aB:[64,90],kF:-1,kB:-1},{h:[47,67],t:-93,wF:[48,63],wB:[48,63],aF:[66,90],aB:[64,90]}],
-    claves:['Parte alta de la espalda apoyada en el banco y la barra sobre la cadera.','Empuja con los talones hasta que el tronco quede recto.','Aprieta glúteos arriba un segundo; no arquees la zona lumbar.'],
-    porque:'Un glúteo fuerte mantiene la pelvis estable y descarga lumbares y rodillas.'},
   planchaLat:{nombre:'Plancha lateral',dosis:'3 × 25 s por lado',zona:['core'],fijos:[['esterilla',[20,104]]],
     p:[{h:[64,86],t:-78,wB:[48,90],wF:[60,80],aF:[98,89],aB:[98,90],eB:-1,fF:180,fB:180},{h:[64,74],t:-74,wB:[48,90],wF:[60,70],aF:[98,89],aB:[98,90],eB:-1,fF:180,fB:180}],
     claves:['Codo debajo del hombro y el cuerpo en una línea de cabeza a pies.','Sube la cadera y sostén sin dejar que se hunda.','Respira normal; si tiembla la forma, corta la serie.'],
     porque:'Uno de los «3 grandes» para espalda baja: core firme sin cargar la columna.'},
+  pressBanca:{nombre:'Press de banca con mancuernas',dosis:'3 × 8',zona:['pecho'],din:['mancuernas'],fijos:[['banco',[30,100,70]]],
+    p:[{h:[42,63],t:90,wF:[67,52],wB:[65,53],eF:-1,eB:-1,aF:[22,90],aB:[24,90],kF:1,kB:1,fF:-90,fB:-90},{h:[42,63],t:90,wF:[68,30],wB:[66,30],aF:[22,90],aB:[24,90],kF:1,kB:1,fF:-90,fB:-90}],
+    claves:['Acostado en el banco, pies firmes en el suelo y omóplatos juntos.','Baja las mancuernas hasta los costados del pecho, codos a unos 45° del cuerpo.','Empuja hasta estirar los brazos sin chocar las mancuernas arriba.'],
+    porque:'Empuje de tren superior: compensa todo el trabajo de piernas y mejora la postura.'},
+  pressMilitar:{nombre:'Press militar con mancuernas',dosis:'3 × 8',zona:['hombro'],din:['mancuernas'],
+    p:[{h:[60,51],wF:[66,24],wB:[64,25],aF:[61,90],aB:[59,90]},{h:[60,51],wF:[62,0],wB:[60,0],aF:[61,90],aB:[59,90]}],
+    claves:['De pie, mancuernas a la altura de los hombros.','Aprieta glúteos y abdomen para no arquear la espalda baja.','Empuja hacia arriba hasta estirar los brazos y baja controlado.'],
+    porque:'Hombros fuertes sostienen el braceo cuando llega el cansancio.'},
+  jalon:{nombre:'Jalón al pecho en polea',dosis:'3 × 10',zona:['dorsal'],din:['cableV'],fijos:[['banco',[34,66,70]],['rodillo',[70,58]]],
+    p:[{h:[50,66],t:-6,wF:[56,10],wB:[54,11],aF:[72,90],aB:[70,90]},{h:[50,66],t:-12,wF:[60,40],wB:[58,41]}].map((x,i,a)=>({...a[0],...x})),
+    claves:['Sentado con los muslos fijos bajo el rodillo, agarre algo más ancho que los hombros.','Lleva la barra a la parte alta del pecho, sacando pecho.','Piensa en llevar los codos hacia los bolsillos; sube lento.'],
+    porque:'La espalda que tira: equilibra el empuje y mantiene los hombros atrás al correr.'},
+  flexiones:{nombre:'Flexiones',dosis:'3 × 10 (o el máximo con buena forma)',zona:['pecho'],fijos:[['esterilla',[8,112]]],
+    p:[{h:[50,72],t:73,wF:[76,90],wB:[75,90],aF:[14,87],aB:[15,88],fF:10,fB:10},{h:[50,80],t:85,wF:[76,90],wB:[75,90],aF:[14,87],aB:[15,88],fF:10,fB:10}],
+    claves:['Manos bajo los hombros y el cuerpo en una línea de cabeza a talones.','Baja el pecho casi hasta el suelo con los codos hacia atrás, no abiertos.','Si cuesta, apoya las rodillas o las manos en un banco.'],
+    porque:'Empuje y core a la vez, sin material: útil también cuando viajas.'},
+  remoPolea:{nombre:'Remo sentado en polea',dosis:'3 × 10',zona:['dorsal'],din:['cableH'],fijos:[['banco',[22,56,74]],['placa',[86,74]]],
+    p:[{h:[40,72],t:14,wF:[68,50],wB:[66,51],aF:[80,84],aB:[79,85],fF:175,fB:175},{h:[40,72],t:-6,wF:[52,62],wB:[50,63],aF:[80,84],aB:[79,85],fF:175,fB:175}],
+    claves:['Pies en la placa y rodillas un poco flexionadas.','Tira del agarre hacia el ombligo juntando los omóplatos.','El tronco se mueve poco: la fuerza sale de la espalda, no de balancearte.'],
+    porque:'Fortalece la espalda alta y media, que sostiene la postura en los últimos kilómetros.'},
   stepUp:{nombre:'Subida al cajón',dosis:'3 × 8 por pierna',zona:['muslo','gluteo'],din:['mancuernas'],fijos:[['cajon',[62,92,76]]],
     p:[{h:[52,55],t:8,wB:[53,79],wF:[56,79],aF:[72,74],aB:[50,90]},{h:[72,36],t:2,wB:[72,60],wF:[75,60],aF:[74,74],aB:[78,62],kB:-1,fB:30}],
     claves:['Todo el pie sobre el cajón (a la altura de la rodilla).','Sube empujando con la pierna de arriba, sin impulsarte con la de abajo.','Arriba lleva la otra rodilla al frente, como en la zancada.'],
@@ -1239,10 +1277,6 @@ const EJ={
     p:[{h:[60,51],wF:[62,76],wB:[58,76],aF:[61,90],aB:[57,90]},{h:[56,51],t:82,wF:[82,70],wB:[78,68],aF:[61,90],aB:[17,46],fB:0}],
     claves:['Peso en la mano contraria a la pierna de apoyo.','Inclínate como un balancín: el tronco baja y la pierna de atrás sube.','La cadera mira al suelo, sin abrirse hacia un lado.'],
     porque:'Equilibrio, tobillo y glúteo medio a la vez: menos torceduras y mejor pisada.'},
-  prensa:{nombre:'Prensa de piernas',dosis:'3 × 10',zona:['muslo'],din:['plataforma'],fijos:[['respaldo',[10,62,46,82]]],
-    p:[{h:[42,74],t:-58,wF:[46,76],wB:[46,76],aF:[64,54],aB:[63,55],fF:150,fB:150,kF:1,kB:1},{h:[42,74],t:-58,wF:[46,76],wB:[46,76],aF:[74,42],aB:[73,43],fF:150,fB:150,kF:1,kB:1}],
-    claves:['Espalda baja pegada al respaldo en todo el recorrido.','Baja hasta 90° de rodilla, sin que la pelvis se despegue.','No bloquees las rodillas al estirar.'],
-    porque:'Fuerza de pierna con la espalda apoyada: no carga la zona lumbar.'},
   excentrico:{nombre:'Excéntrico de talón (Aquiles)',dosis:'3 × 15 rodilla recta + 3 × 15 rodilla flexionada',zona:['pantorrilla','tobillo'],fijos:[['cajon',[44,76,85]],['pared',[96]]],
     p:[{h:[60,37],wF:[92,40],wB:[92,44],aF:[60,76],aB:[50,64],fF:38,fB:0},{h:[60,44],wF:[92,46],wB:[92,50],aF:[60,83],aB:[50,71],fF:114,fB:0}],dur:4,
     claves:['Sube con las dos piernas y baja solo con una, en 3–4 segundos.','Haz la mitad de las series con la rodilla recta y la otra mitad flexionada.','Una molestia leve (hasta 3 de 10) está permitida; dolor que aumenta, no.'],
@@ -1275,7 +1309,7 @@ const EJ={
     p:[{h:[45,50],t:-8,wF:[46,74],wB:[44,74],aF:[62,90],aB:[60,90],fF:90,fB:90},{h:[45,50],t:-8,wF:[46,74],wB:[44,74],aF:[62,90],aB:[60,90],fF:140,fB:140}],
     claves:['Espalda en la pared y los talones un paso adelante.','Sube las puntas de los pies lo más alto que puedas.','Baja lento: notarás la parte de adelante de la espinilla.'],
     porque:'Equilibra la fuerza del tobillo y previene la periostitis (dolor en la espinilla).'},
-  equilibrio:{nombre:'Equilibrio a una pierna',dosis:'3 × 30 s por pierna',zona:['tobillo'],
+  equilibrio:{sosten:true,nombre:'Equilibrio a una pierna',dosis:'3 × 30 s por pierna',zona:['tobillo'],
     p:[{h:[60,51],t:3,wF:[76,40],wB:[44,42],aF:[60,90],aB:[68,70],kB:-1,fB:30},{h:[61,51],t:-3,wF:[77,44],wB:[45,38],aF:[60,90],aB:[69,71],kB:-1,fB:30}],dur:2.4,
     claves:['De pie sobre una pierna, rodilla apenas flexionada.','Cuando sea fácil, cierra los ojos o párate sobre un cojín.','El tobillo trabaja con pequeños ajustes: déjalo moverse.'],
     porque:'Entrena los reflejos del tobillo y reduce las torceduras en trail.'},
@@ -1283,11 +1317,11 @@ const EJ={
     p:[{h:[60,51],wF:[68,46],wB:[54,46],aF:[61,90],aB:[59,90],fF:90,fB:90},{h:[60,44],wF:[68,39],wB:[54,39],aF:[61,83],aB:[59,83],fF:35,fB:35}],dur:.9,
     claves:['Saltitos cortos y rápidos solo con los tobillos, rodillas casi rectas.','Contacto mínimo con el suelo, como si quemara.','Solo en días frescos y sin molestia en el Aquiles.'],
     porque:'Entrena el rebote elástico del tendón: más economía de carrera.'},
-  gemelo:{nombre:'Estiramiento de gemelo en pared',dosis:'2 × 30 s por pierna',zona:['pantorrillaB'],fijos:[['pared',[98]]],
+  gemelo:{sosten:true,nombre:'Estiramiento de gemelo en pared',dosis:'2 × 30 s por pierna',zona:['pantorrillaB'],fijos:[['pared',[98]]],
     p:[{h:[64,53],t:30,wF:[96,32],wB:[96,34],aF:[82,90],aB:[38,90],fF:90,fB:90},{h:[66,54],t:34,wF:[96,33],wB:[96,35],aF:[82,90],aB:[38,90],fF:90,fB:90}],dur:5,
     claves:['Manos en la pared, pierna de atrás estirada y talón en el suelo.','Lleva la cadera hacia la pared hasta sentir el gemelo.','Sostén sin rebotes, respirando lento.'],
     porque:'Devuelve el largo al gemelo después de correr.'},
-  soleo:{nombre:'Estiramiento de sóleo',dosis:'2 × 30 s por pierna',zona:['pantorrillaB'],fijos:[['pared',[98]]],
+  soleo:{sosten:true,nombre:'Estiramiento de sóleo',dosis:'2 × 30 s por pierna',zona:['pantorrillaB'],fijos:[['pared',[98]]],
     p:[{h:[64,60],t:22,wF:[96,38],wB:[96,40],aF:[80,90],aB:[50,90],fF:90,fB:90},{h:[65,62],t:24,wF:[96,40],wB:[96,42],aF:[80,90],aB:[50,90],fF:90,fB:90}],dur:5,
     claves:['Igual que el anterior, pero dobla la rodilla de atrás.','El talón sigue en el suelo: lo notarás más abajo, cerca del Aquiles.','Sostén y respira.'],
     porque:'El sóleo se acorta mucho en los rodajes; es clave para el Aquiles.'},
@@ -1295,12 +1329,12 @@ const EJ={
     p:[{h:[54,66],t:0,wF:[72,64],wB:[70,64],aF:[78,90],aB:[26,90],fB:180,kB:-1},{h:[60,68],t:-4,wF:[62,16],wB:[60,16],aF:[78,90],aB:[30,90],fB:180,kB:-1}],dur:5,
     claves:['Rodilla de atrás en el suelo (sobre algo blando).','Aprieta el glúteo de la pierna de atrás y lleva la cadera al frente.','Sube los brazos para estirar más; sin arquear la espalda.'],
     porque:'Un flexor de cadera tenso tira de la pelvis y carga la espalda baja.'},
-  isquio:{nombre:'Estiramiento de isquios con banda',dosis:'2 × 30 s por pierna',zona:['muslo'],din:['banda'],fijos:[['esterilla',[4,104]]],
+  isquio:{sosten:true,nombre:'Estiramiento de isquios con banda',dosis:'2 × 30 s por pierna',zona:['muslo'],din:['banda'],fijos:[['esterilla',[4,104]]],
     p:[{h:[52,87],t:90,wF:[62,66],wB:[62,68],aF:[38,52],aB:[12,88],kF:-1,fF:150,fB:180},{h:[52,87],t:90,wF:[63,64],wB:[63,66],aF:[44,48],aB:[12,88],kF:-1,fF:150,fB:180}],dur:5,
     claves:['Boca arriba, banda o toalla en la planta del pie.','Sube la pierna estirada hasta notar tensión detrás del muslo.','La otra pierna queda estirada en el suelo.'],
     porque:'Isquios flexibles dejan a la pelvis en su sitio y alivian la lumbar.'},
-  nino:{nombre:'Postura del niño',dosis:'60 s',zona:['lumbar'],fijos:[['esterilla',[4,104]]],
-    p:[{h:[34,73],t:104,wF:[96,89],wB:[95,90],aF:[20,90],aB:[20,90],fF:-90,fB:-90},{h:[33,75],t:107,wF:[96,89],wB:[95,90],aF:[20,90],aB:[20,90],fF:-90,fB:-90}],dur:6,
+  nino:{sosten:true,nombre:'Postura del niño',dosis:'60 s',zona:['lumbar'],fijos:[['esterilla',[4,104]]],
+    p:[{h:[24,78],t:100,wF:[96,89],wB:[95,90],aF:[20,90],aB:[20,90],fF:-90,fB:-90},{h:[24,78],t:100,wF:[96,89],wB:[95,90],aF:[20,90],aB:[20,90],fF:-90,fB:-90}],dur:6,
     claves:['De rodillas, siéntate sobre los talones y estira los brazos al frente.','Deja caer el pecho hacia el suelo.','Respira hacia la espalda baja.'],
     porque:'Descomprime la zona lumbar después de una sesión larga.'},
   gatoVaca:{nombre:'Gato-vaca',dosis:'2 × 8 lentas',zona:['lumbar'],fijos:[['esterilla',[4,104]]],
@@ -1315,23 +1349,26 @@ const EJ={
     p:[{h:[58,50],t:136,wF:[90,90],wB:[89,90],aF:[38,89],aB:[37,90],fF:90,fB:60},{h:[58,50],t:136,wF:[90,90],wB:[89,90],aF:[38,86],aB:[37,90],fF:55,fB:90}],dur:2.6,
     claves:['Manos y pies en el suelo, cadera arriba formando una V invertida.','Alterna llevar un talón al suelo y luego el otro.','Rodillas un poco flexionadas si los isquios tiran demasiado.'],
     porque:'Estira gemelos, isquios y espalda a la vez.'},
-  cuclillas:{nombre:'Cuclillas sostenidas',dosis:'3 × 30 s',zona:['tobillo','lumbar'],
+  cuclillas:{sosten:true,nombre:'Cuclillas sostenidas',dosis:'3 × 30 s',zona:['tobillo','lumbar'],
     p:[{h:[52,80],t:28,wF:[70,62],wB:[68,63],aF:[62,90],aB:[60,90],fF:90,fB:90},{h:[51,82],t:30,wF:[70,64],wB:[68,65],aF:[62,90],aB:[60,90],fF:90,fB:90}],dur:5,
     claves:['Pies al ancho de la cadera, baja todo lo que puedas con los talones en el suelo.','Codos por dentro de las rodillas, empujándolas un poco hacia fuera.','Si se levantan los talones, ponles un disco debajo.'],
     porque:'Movilidad de tobillo y cadera en una sola posición.'},
-  rodillasPecho:{nombre:'Rodillas al pecho',dosis:'45 s, balanceo suave',zona:['lumbar'],fijos:[['esterilla',[4,104]]],
+  rodillasPecho:{sosten:true,nombre:'Rodillas al pecho',dosis:'45 s, balanceo suave',zona:['lumbar'],fijos:[['esterilla',[4,104]]],
     p:[{h:[50,86],t:90,wF:[60,66],wB:[60,66],aF:[38,68],aB:[38,70],kF:1,kB:1,fF:150,fB:150},{h:[50,85],t:82,wF:[60,63],wB:[60,63],aF:[40,64],aB:[40,66],kF:1,kB:1,fF:150,fB:150}],dur:4,
     claves:['Boca arriba, abraza las rodillas contra el pecho.','Balancéate suave de lado a lado.','Relaja hombros y cuello.'],
     porque:'Alivio rápido para la zona lumbar cargada.'}
 };
 
 const RUTINAS={
-  fuerzaA:{corto:'fuerza A',nombre:'Fuerza A · pierna y cadena posterior',min:35,tipo:'fuerza',ej:['bulgara','rumano','talonPie','talonSentado','hipThrust','planchaLat'],
+  fuerzaA:{corto:'fuerza A',nombre:'Fuerza A · pierna y empuje',min:40,tipo:'fuerza',ej:['bulgara','rumano','pressBanca','pressMilitar','talonSentado','planchaLat'],
     cuando:'Día de entrenamiento de calidad (después de correr, separado unas horas) o día sin carrera. Nunca el día antes de series o tirada larga.',
-    nota:'Calienta 5 minutos (bici o remo) y haz una serie suave de cada ejercicio. Peso que te deje 2 repeticiones en la reserva.'},
-  fuerzaB:{corto:'fuerza B',nombre:'Fuerza B · una pierna, Aquiles y espalda',min:35,tipo:'fuerza',ej:['stepUp','pesoUna','prensa','excentrico','remo','deadBug'],
+    nota:'Calienta 5 minutos (bici o remo) y haz una serie suave de cada ejercicio. Peso que te deje 2 repeticiones en la reserva. Alterna pierna y tren superior para descansar menos entre series.'},
+  fuerzaB:{corto:'fuerza B',nombre:'Fuerza B · una pierna y tirón',min:40,tipo:'fuerza',ej:['stepUp','pesoUna','jalon','remo','excentrico','deadBug'],
     cuando:'Alterna con la A: dos sesiones por semana, con al menos 48 h entre ellas.',
-    nota:'Calienta 5 minutos. En la prensa y el remo, la espalda baja no se mueve.'},
+    nota:'Calienta 5 minutos. En el remo y el jalón, la espalda baja no se mueve.'},
+  superior:{corto:'tren superior',nombre:'Tren superior y core',min:30,tipo:'fuerza',ej:['flexiones','remoPolea','pressBanca','jalon','pressMilitar','birdDog'],
+    cuando:'Cuando las piernas deben descansar (el día antes de una sesión exigente) o como tercera sesión de fuerza de la semana.',
+    nota:'No cansa las piernas: puedes hacerla aunque mañana toquen series. Calienta hombros con 2 series ligeras.'},
   core:{corto:'core',nombre:'Core para la espalda baja',min:10,tipo:'core',ej:['curlUp','planchaLat','birdDog','puente'],
     cuando:'3 veces por semana, cualquier día. Va bien por la mañana o antes de un rodaje.',
     nota:'Son los «3 grandes» de Stuart McGill más un puente: trabajan el core sin flexionar la columna.'},
@@ -1367,7 +1404,8 @@ function recomendarRutina(){
   let k, txt;
   if(fuerzaHoy){k=corrio?'post':'movilidad';txt='Ya hiciste fuerza hoy: cierra el día con movilidad suave.';}
   else if(prep!=null&&prep<25){k='movilidad';txt='Tu cuerpo pide descanso: hoy solo movilidad suave, nada de cargas.';}
-  else if(manIntensa){k=corrio?'post':'core';txt='Mañana tienes una sesión exigente: hoy nada de fuerza pesada para llegar con las piernas frescas.';if(!corrio)ademas.push('tobillo');}
+  else if(manIntensa&&(prep==null||prep>=45)&&(diasF==null||diasF>=2)){k='superior';txt='Mañana tienes una sesión exigente: hoy fuerza solo de tren superior, que no cansa las piernas.';if(corrio)ademas.push('post');}
+  else if(manIntensa){k=corrio?'post':'core';txt='Mañana tienes una sesión exigente: hoy nada de fuerza de piernas para llegar con ellas frescas.';if(!corrio)ademas.push('tobillo');}
   else if((diasF==null||diasF>=3)&&(prep==null||prep>=45)&&(hoyIntensa||!hoyP.length)){k=AoB;
     txt=hoyIntensa?(corrio?'Hoy fue día de calidad: haz la fuerza hoy (mejor unas horas después) y así los días suaves quedan suaves.':'Día de calidad: haz la fuerza después de correr, idealmente unas horas más tarde.'):'Día sin carrera y con energía: buen día para la sesión de fuerza.';
     if(corrio)ademas.push('post');}
@@ -1405,7 +1443,7 @@ function fuerzaPanel(panel){
     <button type="button" class="fz-btn ${hecha?'ok':''}" data-hecha="${rutinaSel}">${hecha?'✓ Hecha hoy':'Marcar como hecha hoy'}</button></div>
     <p class="lectura">${r.nota}</p>
     <div class="fz-ejs">${r.ej.map((k,i)=>{const e=EJ[k];return `<div class="fz-ej"><div class="fz-dib">${DOO.svg(e)}<span class="fz-n">${i+1}</span></div><div class="fz-tx"><h4>${e.nombre}</h4><span class="fz-dosis">${e.dosis}</span><ul>${e.claves.map(c=>`<li>${c}</li>`).join('')}</ul><p class="fz-pq">${e.porque}</p></div></div>`;}).join('')}</div>
-    <p class="fz-aviso">Los dibujos muestran el movimiento de inicio a fin. Zona en naranja: el músculo que trabaja. Si algo duele de forma aguda, para; si el Aquiles o la espalda molestan más al día siguiente, baja la carga y coméntalo con tu entrenador.</p>`;
+    <p class="fz-aviso">Cada dibujo muestra la posición inicial y la final; en la final, la inicial queda en gris y la flecha marca el movimiento. En naranja, el músculo que trabaja. Si algo duele de forma aguda, para; si el Aquiles o la espalda molestan más al día siguiente, baja la carga y coméntalo con tu entrenador.</p>`;
   panel.appendChild(sel);
   panel.onclick=e=>{const b=e.target.closest('button');if(!b||b.classList.contains('info'))return;
     if(b.dataset.r){rutinaSel=b.dataset.r;render();document.getElementById('fz-rutina').scrollIntoView({behavior:'smooth',block:'start'});}
