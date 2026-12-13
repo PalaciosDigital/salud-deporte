@@ -300,6 +300,47 @@ h1,#candado h1{font-size:var(--t-h1);line-height:var(--lh-h1);font-weight:700;le
 .nu-preg,.nu-guia{margin:6px 0 4px;padding-left:1.2em;font-size:var(--t-epi);line-height:1.5}.nu-preg li,.nu-guia li{margin-bottom:8px}
 .aviso-nu{font-size:var(--t-epi);color:var(--tenue);margin:10px 0 2px}
 @media (max-width:767px){.nu-macros,.nu-mom{grid-template-columns:1fr}.nu-fila .seg button{padding:5px 7px}}
+/* ===== Página invitada (fuerza y nutrición): burdeos y rosa. Todo bajo .v-inv ===== */
+html.v-inv{--plano:#fbf3f4;--superficie:#fffafa;--lavado:#f6e4e8;--borde:rgba(110,20,48,.12);--grilla:#f0dde2;--eje:#e2c3cc;
+  --tinta:#3d0f20;--tinta2:#7a4a5a;--tenue:#a9848f;--s1:#8c1d40;--s2:#e8879f;--s3:#c46b8a;--s4:#d9a05b;
+  --q200:#f3d0da;--q300:#e8a7b9;--q400:#c95b7d;--q550:#b03a5b;--q700:#6e1430;--bien:#b5476b;--neutro:#e2c3cc;
+  --sombra:0 1px 2px rgba(110,20,48,.06),0 8px 24px rgba(140,29,64,.08);--sombra2:0 2px 4px rgba(110,20,48,.08),0 16px 36px rgba(140,29,64,.14);
+  --serif:"Bodoni 72","Didot","Playfair Display","Iowan Old Style",Georgia,serif}
+@media (prefers-color-scheme:dark){html.v-inv:where(:not([data-theme="light"])){--plano:#1a0b10;--superficie:#26121a;--lavado:#36202a;--borde:rgba(255,220,230,.12);--grilla:#3a2430;--eje:#5a3a47;
+  --tinta:#fbe9ee;--tinta2:#e3bfca;--tenue:#b48e9a;--s1:#e5869f;--q200:#5a2338;--q700:#f6c9d4;--q550:#f0a3b6;--bien:#d8708f;--neutro:#5a3a47}}
+html.v-inv body{background:radial-gradient(900px 480px at 10% -8%,rgba(232,135,159,.22),transparent 60%),radial-gradient(800px 420px at 100% 0,rgba(140,29,64,.12),transparent 60%),var(--plano);background-attachment:fixed}
+html.v-inv header h1,html.v-inv #candado h1{font-family:var(--serif);font-style:italic;font-weight:700;letter-spacing:-.01em;background:linear-gradient(90deg,#5c1530 0%,#b03a5b 60%,#e8879f 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+html.v-inv header h1::after{content:" ♡";font-style:normal;font-size:.6em;vertical-align:.35em;color:#e8879f;-webkit-text-fill-color:#e8879f}
+html.v-inv .tarjeta h3,html.v-inv .fz-cab h3,html.v-inv .fz-sub{font-family:var(--serif);font-weight:700;letter-spacing:.005em}
+html.v-inv .tarjeta{border-radius:24px}
+html.v-inv .tarjeta h3::before{background:linear-gradient(#8c1d40,#e8879f);border-radius:3px}
+html.v-inv .fz-hoy,html.v-inv .nu-hoy{background:linear-gradient(135deg,rgba(232,135,159,.20),rgba(140,29,64,.06) 55%,transparent),var(--superficie)!important}
+html.v-inv .fz-hoy h3,html.v-inv .nu-hoy h3{font-style:italic}
+html.v-inv .fz-pre{color:var(--s1);letter-spacing:.12em}
+html.v-inv .pestanas{background:var(--lavado)}
+html.v-inv .pestanas button[aria-selected="true"]{background:linear-gradient(135deg,#8c1d40,#b03a5b);color:#fff;box-shadow:0 4px 14px rgba(140,29,64,.30)}
+html.v-inv .seg button[aria-pressed="true"]{background:#8c1d40;color:#fff}
+html.v-inv .fz-btn{background:linear-gradient(135deg,#8c1d40,#b03a5b);color:#fff;box-shadow:0 4px 12px rgba(140,29,64,.25)}
+html.v-inv .fz-btn.sec{background:var(--superficie);color:#8c1d40;box-shadow:inset 0 0 0 1.5px #e8a7b9}
+html.v-inv .fz-btn.ok{background:#e8879f}
+html.v-inv .fz-tabs button[aria-pressed="true"]{background:#8c1d40;color:#fff}
+html.v-inv .tarjeta .lectura,html.v-inv .lectura{background:linear-gradient(90deg,rgba(232,135,159,.18),rgba(232,135,159,.04));border-left-color:#b03a5b}
+html.v-inv .fz-musc{color:#b03a5b}
+html.v-inv .fz-nuevo{background:#e8879f}
+html.v-inv .fz-sem i.hoy{background:#8c1d40}
+html.v-inv .fz-ej{border-radius:20px}html.v-inv .fz-dib{border-radius:16px}
+html.v-inv .fz-ej.acc{background:color-mix(in srgb,var(--plano) 70%,#f3d0da 30%)}
+html.v-inv .nu-macro{border-radius:18px}
+html.v-inv .nu-macro b{color:#8c1d40}
+html.v-inv .info:hover,html.v-inv .info[aria-expanded="true"]{background:#b03a5b}
+html.v-inv .nu-peso input:focus{outline:2px solid #e8879f}
+html.v-inv .doo{--cp:#7a1f3d;--atr:#e3aebb;--piel:#7a1f3d}
+html.v-inv .doo .zona{stroke:#f27a9b}
+html.v-inv .doo .flecha{stroke:#b03a5b}
+html.v-inv .doo .esterilla{fill:#f6c9d4}
+@media (prefers-color-scheme:dark){html.v-inv:where(:not([data-theme="light"])) .doo{--cp:#f0a3b6;--atr:#6b3346;--piel:#f0a3b6}}
+html.v-inv #candado form{border:0;border-radius:24px;box-shadow:0 2px 4px rgba(110,20,48,.06),0 18px 40px rgba(140,29,64,.14)}
+html.v-inv #candado button{background:linear-gradient(135deg,#8c1d40,#b03a5b);color:#fff}
 /* ===== Fuerza y movilidad (solo atleta) ===== */
 .fz-hoy{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:center;background:linear-gradient(135deg,rgba(42,120,214,.10),rgba(27,175,122,.08)),var(--superficie)!important}
 .fz-pre{font-size:var(--t-epi);text-transform:uppercase;letter-spacing:.06em;color:var(--tinta2);font-weight:600;display:flex;align-items:center}
@@ -432,7 +473,7 @@ document.querySelector('.envoltura').hidden=false;
 const EN = D.vista==='entrenador';  // vista del entrenador: tercera persona y planificación primero
 if(!EN)document.documentElement.classList.add('v-atleta');  // estilos nuevos solo en la vista del atleta
 const INV = D.vista==='invitada';  // página aparte: solo fuerza y nutrición, sin datos de reloj
-if(INV){D.dias=D.dias||[];D.actividades=D.actividades||[];document.querySelector('.envoltura h1').textContent='Fuerza y nutrición';document.title='Fuerza y nutrición';
+if(INV){document.documentElement.classList.add('v-inv');D.dias=D.dias||[];D.actividades=D.actividades||[];document.querySelector('.envoltura h1').textContent='Fuerza y nutrición';document.title='Fuerza y nutrición';
   ['fichas','resumenLinea','valoracion'].forEach(id=>document.getElementById(id).remove());
   document.querySelector('footer').innerHTML='Rutinas en bloques de 4 semanas y guía de nutrición deportiva general. Lo que marques se guarda solo en este dispositivo. Es orientativo, no un consejo médico. <a href="#" id="olvidar" style="color:inherit">Olvidar contraseña en este dispositivo</a>';}
 if(EN){document.querySelector('.envoltura h1').textContent='Diego Palacios';document.getElementById('sello').dataset.pre='Vista del entrenador · ';document.title='Diego Palacios · entrenador';
@@ -1940,7 +1981,7 @@ render();
     return JSON.parse(await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).text());
   }
   const LLAVE=/\/fuerza-y-nutricion/.test(location.pathname)?'sd_clave_fn':'sd_clave';
-  if(LLAVE!=='sd_clave'){candado.querySelector('h1').textContent='Fuerza y nutrición';candado.querySelector('.sub').textContent='Escribe la contraseña que te compartieron; se descifra solo en este navegador.';}
+  if(LLAVE!=='sd_clave'){document.documentElement.classList.add('v-inv');candado.querySelector('h1').textContent='Fuerza y nutrición';candado.querySelector('.sub').textContent='Escribe la contraseña que te compartieron; se descifra solo en este navegador.';}
   let guardada=null;try{guardada=localStorage.getItem(LLAVE);}catch(e){}
   if(guardada){try{const D=await abrir(guardada);return iniciar(D);}catch(e){try{localStorage.removeItem(LLAVE)}catch(_){}}}
   candado.hidden=false;
