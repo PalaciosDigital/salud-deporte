@@ -213,6 +213,67 @@ h1,#candado h1{font-size:var(--t-h1);line-height:var(--lh-h1);font-weight:700;le
 .lienzo{height:280px}
 @media (max-width:767px){.lienzo{height:240px}}
 @media (min-width:1001px){.dias-sem{grid-template-columns:repeat(7,minmax(0,1fr))}.dia{padding:12px 10px}}
+
+/* ===== Vista del atleta (2026-12-13): más profundidad y jerarquía. Todo va bajo .v-atleta: la vista del entrenador no cambia. ===== */
+.v-atleta{--plano:#f2f3ef;--superficie:#fff;--lavado:#f3f2ee;--sombra:0 1px 2px rgba(15,20,30,.05),0 6px 20px rgba(15,20,30,.06);--sombra2:0 2px 4px rgba(15,20,30,.06),0 14px 34px rgba(15,20,30,.10)}
+@media (prefers-color-scheme:dark){.v-atleta:where(:not([data-theme="light"])){--plano:#0b0c0e;--superficie:#17181a;--lavado:#222326;--sombra:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);--sombra2:0 2px 6px rgba(0,0,0,.5),0 16px 36px rgba(0,0,0,.5)}}
+.v-atleta body{background:radial-gradient(1200px 520px at 15% -10%,rgba(42,120,214,.10),transparent 60%),radial-gradient(900px 420px at 100% 0,rgba(27,175,122,.08),transparent 60%),var(--plano);background-attachment:fixed}
+.v-atleta header{padding:6px 0 4px}
+.v-atleta header h1{background:linear-gradient(90deg,var(--tinta) 0%,var(--q550) 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+/* fichas */
+.v-atleta .fichas{gap:14px}
+.v-atleta .ficha{border:0;border-radius:18px;box-shadow:var(--sombra);position:relative;overflow:hidden;padding:18px 18px 16px;transition:transform .18s,box-shadow .18s}
+.v-atleta .ficha::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--fc,var(--neutro))}
+.v-atleta .ficha::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,var(--ft,transparent) 0%,transparent 55%);pointer-events:none}
+.v-atleta .ficha>*{position:relative;z-index:1}
+.v-atleta .ficha:hover{transform:translateY(-2px);box-shadow:var(--sombra2)}
+.v-atleta .f-bien{--fc:var(--bien);--ft:rgba(12,163,12,.08)}
+.v-atleta .f-aviso{--fc:var(--aviso);--ft:rgba(250,178,25,.12)}
+.v-atleta .f-serio{--fc:var(--serio);--ft:rgba(236,131,90,.13)}
+.v-atleta .f-critico{--fc:var(--critico);--ft:rgba(208,59,59,.12)}
+.v-atleta .ficha .chip{background:var(--lavado);padding:3px 9px;border-radius:999px}
+.v-atleta .ficha .cuerpo{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.v-atleta .anillo{flex:none;width:58px;height:58px;border-radius:50%;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--lavado) 0);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 8px),#000 calc(100% - 7px));mask:radial-gradient(farthest-side,transparent calc(100% - 8px),#000 calc(100% - 7px))}
+.v-atleta .mini{position:relative;height:8px;border-radius:4px;background:var(--lavado);margin:4px 0 2px}
+.v-atleta .mini .rng{position:absolute;top:0;bottom:0;border-radius:4px;background:rgba(12,163,12,.28)}
+.v-atleta .mini i{position:absolute;top:-4px;width:16px;height:16px;border-radius:50%;transform:translateX(-50%);border:3px solid var(--superficie);box-shadow:0 1px 4px rgba(0,0,0,.25)}
+.v-atleta .resumen-linea{background:var(--superficie);box-shadow:var(--sombra);border-radius:14px;padding:12px 16px}
+/* valoración */
+.v-atleta .valoracion{border:0;border-radius:22px;box-shadow:var(--sombra);padding:24px;position:relative;overflow:hidden}
+.v-atleta .valoracion::before{content:"";position:absolute;inset:0 0 auto 0;height:150px;background:linear-gradient(180deg,var(--vt,transparent),transparent);pointer-events:none}
+.v-atleta .valoracion>*{position:relative}
+.v-atleta .valoracion[data-st="bien"]{--vt:rgba(12,163,12,.10)}
+.v-atleta .valoracion[data-st="aviso"]{--vt:rgba(250,178,25,.16)}
+.v-atleta .valoracion[data-st="serio"]{--vt:rgba(236,131,90,.18)}
+.v-atleta .veredicto .sello{width:52px;height:52px;border-radius:16px;box-shadow:0 6px 16px rgba(0,0,0,.15)}
+.v-atleta .area{border:0;border-radius:16px;background:var(--plano);box-shadow:inset 0 0 0 1px var(--borde);position:relative;overflow:hidden;padding:16px 16px 14px}
+.v-atleta .area{border-left:5px solid var(--ac,var(--neutro))}
+.v-atleta .area .hacer{background:var(--superficie);box-shadow:var(--sombra);border-radius:12px;padding:12px 14px}
+/* barra de pestañas */
+.v-atleta .barra{background:var(--plano);box-shadow:0 0 0 100vmax var(--plano);clip-path:inset(0 -100vmax);border-bottom:0;padding:10px 0 0}
+.v-atleta .pestanas{display:inline-flex;gap:4px;background:var(--lavado);border:0;border-radius:14px;padding:4px;max-width:100%}
+.v-atleta .pestanas button{border:0;margin:0;border-radius:10px;padding:8px 16px;transition:background .15s,color .15s,box-shadow .15s}
+.v-atleta .pestanas button:hover{color:var(--tinta);background:color-mix(in srgb,var(--superficie) 55%,transparent)}
+.v-atleta .pestanas button[aria-selected="true"]{background:var(--superficie);color:var(--tinta);box-shadow:0 1px 2px rgba(0,0,0,.08),0 4px 12px rgba(0,0,0,.08)}
+.v-atleta .seg{border:0;background:var(--lavado);border-radius:10px}
+.v-atleta .periodo{padding:10px 0 12px}
+/* tarjetas de gráficos */
+.v-atleta .rejilla{gap:16px}
+.v-atleta .tarjeta{border:0;border-radius:18px;box-shadow:var(--sombra);padding:18px 18px 12px;transition:box-shadow .18s}
+.v-atleta .tarjeta:hover{box-shadow:var(--sombra2)}
+.v-atleta .tarjeta h3::before{content:"";width:4px;height:1.05em;border-radius:2px;background:linear-gradient(var(--s1),var(--s3));margin-right:10px;flex:none}
+.v-atleta .tarjeta .lectura{background:linear-gradient(90deg,rgba(42,120,214,.10),rgba(42,120,214,.02));border-left:3px solid var(--s1);border-radius:6px 10px 10px 6px}
+.v-atleta .lienzo canvas{cursor:crosshair}
+.v-atleta #p-rend,.v-atleta #p-desc,.v-atleta #p-perf,.v-atleta #p-plan,.v-atleta #p-semana{animation:entra .28s ease-out}
+@keyframes entra{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.v-atleta .dia,.v-atleta .resumen-sem div,.v-atleta .predicciones>div{border:0;box-shadow:var(--sombra)}
+/* globo de ayuda: más legible y con flecha */
+.v-atleta #globo{max-width:360px;border-radius:14px;padding:14px 16px;box-shadow:0 12px 40px rgba(0,0,0,.28)}
+.v-atleta .info{border:0;background:var(--lavado);color:var(--tinta2);transition:background .15s,color .15s,transform .15s}
+.v-atleta .info:hover,.v-atleta .info[aria-expanded="true"]{background:var(--s1);color:#fff;transform:scale(1.08)}
+@media (prefers-reduced-motion:reduce){.v-atleta *{animation:none!important;transition:none!important}}
+@media (max-width:767px){.v-atleta .anillo{width:48px;height:48px}.v-atleta .pestanas{scrollbar-width:none}.v-atleta .pestanas button{padding:7px 12px}.v-atleta .valoracion{padding:18px}
+  .v-atleta .barra{padding-top:6px}.v-atleta .periodo{padding:6px 0 8px;flex-wrap:nowrap}.v-atleta .periodo>span{display:none}.v-atleta .seg button{padding:5px 9px}}
 </style>
 </head>
 <body>
@@ -272,6 +333,7 @@ h1,#candado h1{font-size:var(--t-h1);line-height:var(--lh-h1);font-weight:700;le
 function iniciar(D){
 document.querySelector('.envoltura').hidden=false;
 const EN = D.vista==='entrenador';  // vista del entrenador: tercera persona y planificación primero
+if(!EN)document.documentElement.classList.add('v-atleta');  // estilos nuevos solo en la vista del atleta
 if(EN){document.querySelector('.envoltura h1').textContent='Diego Palacios';document.getElementById('sello').dataset.pre='Vista del entrenador · ';document.title='Diego Palacios · entrenador';
   document.querySelector('[data-t="desc"]').textContent='Recuperación';document.querySelector('[data-t="perf"]').textContent='Carga y forma';}
 /* Convierte los textos de segunda persona a tercera (solo en la vista del entrenador) */
@@ -353,10 +415,15 @@ function mostrar(btn){const [t,que,leer]=GLOS[btn.dataset.k];globo.innerHTML=`<b
   globo.style.left=x+'px';globo.style.top=y+'px';document.querySelectorAll('.info[aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'));btn.setAttribute('aria-expanded','true');}
 function ocultar(){globo.hidden=true;fijo=null;document.querySelectorAll('.info[aria-expanded="true"]').forEach(b=>b.setAttribute('aria-expanded','false'));}
 document.addEventListener('mouseover',e=>{const b=e.target.closest('.info[data-k]');if(b&&!fijo&&matchMedia('(hover:hover)').matches)mostrar(b);});
-document.addEventListener('mouseout',e=>{const b=e.target.closest('.info[data-k]');if(b&&!fijo)ocultar();});
+let tOcultar=null;
+document.addEventListener('mouseout',e=>{const b=e.target.closest('.info[data-k]');if(b&&!fijo){if(EN)ocultar();else{clearTimeout(tOcultar);tOcultar=setTimeout(ocultar,220);}}});
+if(!EN){globo.addEventListener('mouseenter',()=>clearTimeout(tOcultar));globo.addEventListener('mouseleave',()=>{if(!fijo)ocultar();});
+  document.addEventListener('mouseover',e=>{if(e.target.closest('.info[data-k]'))clearTimeout(tOcultar);});}
 document.addEventListener('click',e=>{const b=e.target.closest('.info[data-k]');if(b){if(fijo===b){ocultar();}else{mostrar(b);fijo=b;}e.stopPropagation();return;}if(!globo.contains(e.target))ocultar();});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')ocultar();});
-addEventListener('scroll',()=>{if(!globo.hidden)ocultar();},{passive:true});
+addEventListener('scroll',()=>{if(globo.hidden)return;
+  // atleta: si lo abriste tocando el "?", el globo acompaña al botón y solo se cierra cuando el botón sale de pantalla
+  if(!EN&&fijo){const r=fijo.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)ocultar();else{const f=fijo;mostrar(f);fijo=f;}}else ocultar();},{passive:true});
 
 /* ---------- diccionarios ---------- */
 const ST={bien:{c:'--bien',ico:'✓'},aviso:{c:'--aviso',ico:'!'},serio:{c:'--serio',ico:'▲'},critico:{c:'--critico',ico:'✕'},neutro:{c:'--neutro',ico:'·'}};
@@ -422,14 +489,20 @@ function fichas(){
   const p=ult('prep'), s=ult('sueno'), h=ult('hrv'), c=ult('carga_aguda');
   const out=[];
   const et=(t,k,ch)=>`<div class="et"><span>${t}${ayuda(k)}</span>${ch}</div>`;
+  // atleta: anillo para notas de 0 a 100 y pista con rango normal para VFC y carga
+  const cls=st=>EN?'ficha':`ficha f-${st}`;
+  const cuerpo=(val,extra)=>EN?val:`<div class="cuerpo">${val}${extra}</div>`;
+  const anillo=(v,st)=>`<div class="anillo" style="--p:${Math.max(0,Math.min(100,v||0))};--c:var(${ST[st].c})" aria-hidden="true"></div>`;
+  const pista=(v,lo,hi,st)=>{if(v==null||lo==null||hi==null||hi<=lo)return '';const m=(hi-lo)*.6,a=lo-m,b=hi+m,pc=x=>Math.max(0,Math.min(100,(x-a)/(b-a)*100));
+    return `<div class="mini" aria-hidden="true"><div class="rng" style="left:${pc(lo)}%;width:${pc(hi)-pc(lo)}%"></div><i style="left:${pc(v)}%;background:var(${ST[st].c})"></i></div>`;};
   if(p){const [t,st]=PREP[p.prep_nivel]||['—','neutro'];
-    out.push(`<div class="ficha">${et('Preparación hoy','prep',chip(t,st))}<div class="val">${p.prep}<small>/100</small></div><div class="nota">${PREP_TXT[st]||''}${p.recuperacion_h?` Te faltan ${p.recuperacion_h} h de recuperación.`:''}</div></div>`);}
+    out.push(`<div class="${cls(st)}">${et('Preparación hoy','prep',chip(t,st))}${cuerpo(`<div class="val">${p.prep}<small>/100</small></div>`,anillo(p.prep,st))}<div class="nota">${PREP_TXT[st]||''}${p.recuperacion_h?` Te faltan ${p.recuperacion_h} h de recuperación.`:''}</div></div>`);}
   if(s){const [t,st]=estSueno(s.sueno);
-    out.push(`<div class="ficha">${et('Sueño anoche','sueno',chip(t,st))}<div class="val">${s.sueno}<small>/100</small></div><div class="nota">Dormiste ${hm(s.sueno_h)}, de ellas ${hm(s.profundo)} de sueño profundo.</div></div>`);}
+    out.push(`<div class="${cls(st)}">${et('Sueño anoche','sueno',chip(t,st))}${cuerpo(`<div class="val">${s.sueno}<small>/100</small></div>`,anillo(s.sueno,st))}<div class="nota">Dormiste ${hm(s.sueno_h)}, de ellas ${hm(s.profundo)} de sueño profundo.</div></div>`);}
   if(h){const [t,st]=HRV[h.hrv_estado]||['—','neutro'];
-    out.push(`<div class="ficha">${et('VFC anoche','hrv',chip(t,st))}<div class="val">${h.hrv}<small>ms</small></div><div class="nota">Media de 7 días: ${h.hrv_sem??'—'} ms. Tu rango normal: ${h.hrv_lo??'?'}–${h.hrv_hi??'?'} ms.</div></div>`);}
+    out.push(`<div class="${cls(st)}">${et('VFC anoche','hrv',chip(t,st))}<div class="val">${h.hrv}<small>ms</small></div>${EN?'':pista(h.hrv,h.hrv_lo,h.hrv_hi,st)}<div class="nota">Media de 7 días: ${h.hrv_sem??'—'} ms. Tu rango normal: ${h.hrv_lo??'?'}–${h.hrv_hi??'?'} ms.</div></div>`);}
   if(c){const [t,st]=ACWR[c.acwr_estado]||['—','neutro'];
-    out.push(`<div class="ficha">${et('Carga de la semana','carga',chip(t,st))}<div class="val">${n0(c.carga_aguda)}</div><div class="nota">Lo óptimo para ti: ${n0(c.carga_min)}–${n0(c.carga_max)}.${c.estado?` Estado: ${ESTADO[c.estado]||c.estado}.`:''}</div></div>`);}
+    out.push(`<div class="${cls(st)}">${et('Carga de la semana','carga',chip(t,st))}<div class="val">${n0(c.carga_aguda)}</div>${EN?'':pista(c.carga_aguda,c.carga_min,c.carga_max,st)}<div class="nota">Lo óptimo para ti: ${n0(c.carga_min)}–${n0(c.carga_max)}.${c.estado?` Estado: ${ESTADO[c.estado]||c.estado}.`:''}</div></div>`);}
   document.getElementById('fichas').innerHTML=out.join('');
 
   const v=ult('vo2'), r=ult('fc_reposo'), b=ult('bb_max'), ua=ACTS[0];
@@ -593,10 +666,11 @@ function valorar(){
   const NOM={bien:'Bien',aviso:'Atención',serio:'Alerta'};
   const ICO={bien:'✓',aviso:'!',serio:'▲'};
   const area=(k,t)=>{const s=k==='perf'?PEOR(items.perf.map(i=>i[0])):estadoArea(k);
-    return `<div class="area" style="border-top-color:var(${ST[s].c})"><h4>${t}${chip(NOM[s],s)}</h4><ul>${items[k].map(([s,x])=>`<li data-t="${s}" data-i="${ICO[s]||'·'}">${x}</li>`).join('')}</ul><div class="hacer"><b>${EN?'Para tener en cuenta':'Qué hacer'}</b>${EN?hacer[k]:consejos(k)}</div></div>`;};
+    return `<div class="area" style="border-top-color:var(${ST[s].c})${EN?'':`;--ac:var(${ST[s].c})`}"><h4>${t}${chip(NOM[s],s)}</h4><ul>${items[k].map(([s,x])=>`<li data-t="${s}" data-i="${ICO[s]||'·'}">${x}</li>`).join('')}</ul><div class="hacer"><b>${EN?'Para tener en cuenta':'Qué hacer'}</b>${EN?hacer[k]:consejos(k)}</div></div>`;};
   const consejos=k=>CONS[k].length===1?`${CONS[k][0].txt}<span class="porque">Por qué: ${CONS[k][0].pq}</span>`
     :(()=>{const li=x=>`<li data-n="${x.n}">${x.txt}<span class="porque">Por qué: ${x.pq}</span></li>`, A=CONS[k].slice(0,3), R=CONS[k].slice(3);
       return `<ol class="consejos">${A.map(li).join('')}</ol>${R.length?`<details class="mas"><summary>Ver ${R.length} consejo${R.length>1?'s':''} más</summary><ol class="consejos" start="4">${R.map(li).join('')}</ol></details>`:''}`;})();
+  if(!EN)document.getElementById('valoracion').dataset.st=st;
   document.getElementById('valoracion').innerHTML=`
     <div class="veredicto"><div class="sello" style="background:var(${ST[st].c})" aria-hidden="true">${ICO[st]}</div>
       <div><h2 class="titular">${titular}</h2><div class="bajada">Valoración de tus últimas 4 semanas comparadas con las 4 anteriores · ${NOM[st]}</div></div></div>
@@ -611,7 +685,8 @@ function base(){
   Chart.defaults.font.size=matchMedia('(max-width:767px)').matches?13:14;
   Chart.defaults.color=css('--tenue');
   Chart.defaults.borderColor=css('--grilla');
-  Chart.defaults.animation={duration:250};
+  Chart.defaults.animation.duration=250; // no reemplazar el objeto: perdería easing y el animador se cae al primer tooltip
+  if(!EN){Chart.defaults.elements.bar.borderRadius=3;Chart.defaults.plugins.tooltip.caretPadding=8;}
   Chart.defaults.maintainAspectRatio=false;
   Chart.defaults.plugins.legend.display=false;
   Object.assign(Chart.defaults.plugins.tooltip,{enabled:true,backgroundColor:css('--tinta'),titleColor:css('--superficie'),bodyColor:css('--superficie'),footerColor:css('--superficie'),borderWidth:0,padding:12,cornerRadius:10,boxPadding:5,usePointStyle:true,titleFont:{weight:'600',size:15},bodyFont:{size:14},footerFont:{weight:'400',size:13},caretSize:6,displayColors:true});
@@ -640,7 +715,12 @@ function tarjeta(panel,{titulo,k,exp,lectura,leyenda,ancha,tabla}){
 }
 function tablaHTML({cols,filas}){return `<table><thead><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${filas.map(f=>`<tr>${f.map(v=>`<td>${v??'—'}</td>`).join('')}</tr>`).join('')}</tbody></table>`;}
 function vacio(panel,titulo,msg){const el=document.createElement('article');el.className='tarjeta';el.innerHTML=`<h3>${titulo}</h3><div class="vacio">${msg}</div>`;panel.appendChild(el);}
-function nuevo(canvas,cfg){cfg.plugins=[...(cfg.plugins||[]),cruz];graficos.push(new Chart(canvas,cfg));}
+function nuevo(canvas,cfg){cfg.plugins=[...(cfg.plugins||[]),cruz];
+  // Un callback de tooltip que falla (p. ej. un día sin datos deja la lista vacía) no debe dejar el tooltip sin mostrarse
+  const cb=cfg.options?.plugins?.tooltip?.callbacks;if(cb)Object.keys(cb).forEach(k=>{const f=cb[k];if(typeof f==='function')cb[k]=function(...a){if(Array.isArray(a[0])&&!a[0].length)return '';try{return f.apply(this,a);}catch(e){return '';}};});
+  // atleta: en los gráficos de puntos basta con acercarse al punto, no hace falta acertarle
+  if(!EN&&cfg.type==='scatter'){cfg.options.interaction={mode:'nearest',intersect:false,axis:'xy'};}
+  graficos.push(new Chart(canvas,cfg));}
 const tendencia = (arr,k,mejorSiSube,u='',dec=0) => {const n=arr.filter(d=>d[k]!=null);if(n.length<6)return '';const t=Math.max(3,Math.floor(n.length/3));
   const a=prom(n.slice(0,t),k),b=prom(n.slice(-t),k),d=b-a;const umbral=Math.abs(a)*0.03;
   if(Math.abs(d)<umbral)return `Estable en el periodo (${dec?n1(b):n0(b)}${u}).`;
@@ -1028,6 +1108,7 @@ function render(){
   Object.keys(paneles).forEach(k=>{const p=document.getElementById('p-'+k);p.style.minHeight=alto+'px';p.hidden=k!==pestana;p.innerHTML='';});
   paneles[pestana](document.getElementById('p-'+pestana));
   document.getElementById('periodo').hidden=pestana==='semana';
+  if(!EN){const nav=document.querySelector('.pestanas'),act=nav.querySelector('[aria-selected="true"]');if(act&&nav.scrollWidth>nav.clientWidth)nav.scrollLeft=act.offsetLeft-(nav.clientWidth-act.offsetWidth)/2;}  // en el celular, la pestaña activa siempre a la vista
   aTercera(document.querySelector('.envoltura'));
   requestAnimationFrame(()=>Object.keys(paneles).forEach(k=>document.getElementById('p-'+k).style.minHeight=''));
 }
