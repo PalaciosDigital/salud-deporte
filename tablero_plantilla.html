@@ -547,7 +547,7 @@ const GLOS={
   actividades:['Actividades','Todas las sesiones que registró el reloj en el periodo elegido, de la más reciente a la más antigua.','TSS: estrés de la sesión (estilo TrainingPeaks) · Carga Garmin: el mismo concepto medido por Garmin · Efecto: qué trabajó la sesión (base aeróbica, tempo, umbral, VO2máx…).'],
   sesiones:['Sesión por sesión','Cada sesión que programó el entrenador, al lado de lo que realmente se hizo ese día.','Plan: lo programado (duración, distancia, TSS) · Real: lo que registró el reloj · Estado: Hecho, Parcial, Movida (un día antes o después) o No hecho.'],
   semana:['Semana','Un día por columna con el trabajo, el entrenamiento planificado y hecho, la recuperación y una sugerencia para planificar.','Barra de trabajo: verde = carga baja (menos de 4 h), amarillo = media (4–7 h), rojo = alta (7 h o más). La sugerencia combina la carga laboral con el tipo de día (libre, feriado, turno de redes, entrega). Arriba: carga laboral de la semana según la hoja de Capacidad.'],
-  nu_dia:['Qué tienes hoy','Lo que vas a entrenar hoy y mañana. Con eso se eligen la rutina de fuerza y cuánto comer.','Descanso · Solo fuerza · Carrera suave (hasta 1 h) · Calidad (series, cuestas) o 1 a 2 h · Más de 2 h. Si mañana toca algo exigente, hoy no hay fuerza de piernas.'],
+  nu_dia:['Qué tienes hoy','Lo que haces hoy y si mañana sales a correr. Con eso se elige la rutina y cuánto comer.','En el gimnasio las rutinas rotan: Fuerza A (piernas y empuje), tren superior y Fuerza B (una pierna y tirón), 3 veces por semana. Nunca piernas dos días seguidos, ni el día antes de correr más de 1 h.'],
   nu_hoy:['Lo que pide el día','Gramos de carbohidrato, proteína y grasa según tu peso y la carga del día, con las cantidades por kilo de las guías de nutrición deportiva (ACSM 2016).','Carbohidrato por kilo (usando la parte baja de cada rango de las guías): descanso 3–4 g · fuerza 3–5 · carrera suave 4–5 · calidad o 1 a 2 h 5–7 · más de 2 h 7–10. Proteína 1,4–2 g por kilo. Una porción ≈ 18 g de carbohidrato o 7 g de proteína. En rojo, cuando tu plan queda por debajo.'],
   nu_registro:['Registro de comidas','Marca cómo comiste cada comida frente a tu plan. Con eso se estima cuánta energía comiste y se compara con lo que gastaste.','Se guarda solo en este dispositivo. Energía disponible = lo que comes menos lo que gastas entrenando, por kilo de masa magra: 45 o más es adecuado; menos de 30 es energía baja (RED-S), que con el tiempo afecta recuperación, huesos y tendones.'],
   nu_supl:['Suplementos','Los suplementos que indica tu plan, para marcar los que tomaste hoy.','La proteína en polvo solo aparece los días que entrenas. Se guarda en este dispositivo.'],
@@ -558,7 +558,7 @@ const GLOS={
   nu_consulta:['Preguntas para la consulta','Preguntas que salen de cruzar tu plan con los datos del reloj, para llevarlas a tu nutricionista.','Se actualizan solas con tus datos.'],
   nu_meta:['Meta de peso','Tu peso de cada día (lo anotas arriba) frente a la meta y al ritmo recomendado: 0,25 a 0,5 kg por semana.','Línea punteada: el ritmo recomendado (0,35 kg por semana). Franja: la meta. Bajar más de 0,7 kg por semana hace perder músculo y energía; el plan te avisará para que comas más. El peso sube y baja con el agua y el ciclo: mira la tendencia de varias semanas, no un día.'],
   nu_reparto:['Reparto por comidas','Cómo repartir las porciones del día en 4 comidas.','Son valores de referencia para tu peso y el día que elegiste arriba. Puedes mover porciones entre comidas.'],
-  nu_mujer:['Temas propios de una corredora','Lo que más cambia la nutrición de una corredora: hierro, calcio, vitamina D y el ciclo menstrual como señal de energía.','Que la regla falte o se vuelva irregular al entrenar más no es normal: es la señal más clara de energía baja. Consúltalo con un médico.'],
+  nu_mujer:['Para cuidarte','Lo que más cambia la nutrición de una mujer que entrena: hierro, calcio, vitamina D y el ciclo menstrual como señal de energía.','Que la regla falte o se vuelva irregular al entrenar más no es normal: es la señal más clara de energía baja. Consúltalo con un médico.'],
   rutinas:['Rutina recomendada','Se elige cada día cruzando tu preparación, el plan de tu entrenador (hoy y mañana), si ya corriste y cuántos días llevas sin hacer fuerza.','Fuerza en días de calidad o sin carrera, nunca el día antes de series o tirada larga · Estiramiento después de cada carrera · Movilidad si la preparación está bajo 25. Puedes abrir cualquier otra rutina con los botones.'],
   semana_fz:['Tu semana de fuerza y movilidad','Lo que llevas de lunes a hoy frente a una meta semanal para un corredor: 2 sesiones de fuerza, 3 de core, 3 de tobillo y un estiramiento por cada carrera.','La fuerza la cuenta tu reloj (actividades de fuerza); core, tobillo y estiramientos solo cuentan si los marcas como hechos. Las marcas se guardan en este navegador.'],
   efic:['Eficiencia aeróbica','Metros que avanzas por cada latido del corazón cuando corres (velocidad ÷ pulso medio).','Si sube, tu corazón trabaja menos para ir igual de rápido: estás más en forma.']
@@ -1631,15 +1631,20 @@ const marcar=(k,f)=>{const h=hechas();(h[f]=h[f]||[]);const i=h[f].indexOf(k);i<
 function recomendarRutina(){
   if(INV){const h=hechas(),fechas=Object.keys(h).filter(f=>f<=hoyLocal&&h[f].some(k=>RUTINAS[k]&&RUTINAS[k].tipo==='fuerza')).sort();
     const ultF=fechas[fechas.length-1],diasF=ultF?entre(ultF,hoyLocal):null,f28=fechas.filter(f=>f>sumarDias(hoyLocal,-28)).length;
-    const nAB=fechas.reduce((s,f)=>s+h[f].filter(k=>k==='fuerzaA'||k==='fuerzaB').length,0),AoB=nAB%2?'fuerzaB':'fuerzaA';
-    const hoy=leer('dia_hoy','descanso'),man=leer('dia_man','descanso'),porque=[`hoy: ${TIPOS_DIA[hoy].t.toLowerCase()}`,`mañana: ${TIPOS_DIA[man].t.toLowerCase()}`];
-    if(diasF!=null)porque.push(diasF===0?'hoy ya hiciste fuerza':`última fuerza hace ${diasF} días`);
+    const lastK=ultF?[...h[ultF]].reverse().find(k=>RUTINAS[k]&&RUTINAS[k].tipo==='fuerza'):null;
+    const SEQ=['fuerzaA','superior','fuerzaB'],piernas=k=>k==='fuerzaA'||k==='fuerzaB',sig=lastK?SEQ[(SEQ.indexOf(lastK)+1)%3]:'fuerzaA';
+    const hoy=diaInv('dia_hoy'),man=diaInv('dia_man'),porque=[`hoy: ${ETQ_INV[hoy].toLowerCase()}`];
+    if(man!=='descanso')porque.push(`mañana: ${ETQ_INV[man].toLowerCase()}`);
+    if(diasF!=null)porque.push(diasF===0?'hoy ya entrenaste':`último gimnasio hace ${diasF} día${diasF===1?'':'s'}${lastK?` (${RUTINAS[lastK].corto})`:''}`);
     let k,txt;const ademas=[];
-    if(diasF===0){k='movilidad';txt='Ya hiciste fuerza hoy: cierra el día con movilidad suave.';}
-    else if(man==='fuerte'||man==='largo'){if(diasF==null||diasF>=2){k='superior';txt='Mañana tienes una sesión exigente: hoy solo tren superior, para llegar con las piernas frescas.';}else{k='core';txt='Mañana tienes una sesión exigente: hoy solo core y tobillo.';ademas.push('tobillo');}}
-    else if(hoy==='largo'){k='post';txt='Hoy es tu sesión larga: después, estira. La fuerza, otro día.';}
-    else if(diasF==null||diasF>=2){k=AoB;txt=hoy==='descanso'||hoy==='fuerza'?'Buen día para la sesión de fuerza.':'Haz la fuerza después de correr, mejor unas horas más tarde.';if(hoy==='suave'||hoy==='fuerte')ademas.push('post');}
-    else{k=hoy==='descanso'?'movilidad':'tobillo';txt='Ayer hiciste fuerza: hoy toca algo suave.';ademas.push(hoy==='descanso'?'core':'post');}
+    if(diasF===0){k='movilidad';txt='Ya entrenaste hoy: cierra el día con movilidad suave.';}
+    else if(hoy==='descanso'){k='movilidad';txt='Día de descanso: solo movilidad suave, y core si te apetece.';ademas.push('core');}
+    else if(hoy==='suave'||hoy==='fuerte'){k='post';txt=hoy==='fuerte'?'Hoy corres más de 1 h: después, estira. El gimnasio, otro día.':'Hoy sales a correr: a un ritmo en el que puedas conversar, y después estira.';if(hoy==='suave')ademas.push('tobillo');}
+    else{k=sig;
+      if(piernas(k)&&man==='fuerte'){k='superior';txt='Mañana corres más de 1 h: hoy tren superior, para llegar con las piernas frescas.';}
+      else if(piernas(k)&&diasF===1&&piernas(lastK)){k='superior';txt='Ayer fue día de piernas: hoy toca tren superior.';}
+      else txt=k==='superior'?'Hoy toca tren superior y core.':`Te toca la ${RUTINAS[k].corto}: piernas y ${k==='fuerzaA'?'empuje':'tirón'}.`;
+      if(man==='suave'&&piernas(k))txt+=' Mañana corres: baja un poco el peso en las piernas.';}
     return {k,txt,porque,ademas:ademas.filter(x=>x!==k),diasF,f28,fuerzas:[]};}
   const fuerzas=ACTS.filter(a=>a.tipo==='strength_training'), ultF=fuerzas.length?fuerzas.reduce((m,a)=>a.f>m?a.f:m,''):null;
   const diasF=ultF?entre(ultF,hoyLocal):null, f28=fuerzas.filter(a=>a.f>sumarDias(hoyLocal,-28)).length;
@@ -1679,7 +1684,7 @@ function fuerzaPanel(panel){
   const cuenta=t=>semana.reduce((s,f)=>s+(h[f]||[]).filter(k=>RUTINAS[k]&&RUTINAS[k].tipo===t).length,0);
   const fuerzaSem=R.fuerzas.filter(a=>a.f>=lun).length+semana.reduce((s,f)=>s+((h[f]||[]).some(k=>RUTINAS[k]&&RUTINAS[k].tipo==='fuerza')&&!R.fuerzas.some(a=>a.f===f)?1:0),0);
   const carrerasSem=ACTS.filter(a=>a.f>=lun&&esCarrera(a.tipo)).length;
-  const meta=[['Fuerza',fuerzaSem,2,'--s1'],['Core',cuenta('core'),3,'--s3'],['Tobillo',cuenta('tobillo'),3,'--s2'],['Estiramientos',cuenta('estira'),Math.max(carrerasSem,1),'--s4']];
+  const meta=INV?[['Gimnasio',fuerzaSem,3,'--s1'],['Core',cuenta('core'),2,'--s3'],['Movilidad',cuenta('movilidad'),2,'--q550'],['Estiramientos',cuenta('estira'),1,'--s4']]:[['Fuerza',fuerzaSem,2,'--s1'],['Core',cuenta('core'),3,'--s3'],['Tobillo',cuenta('tobillo'),3,'--s2'],['Estiramientos',cuenta('estira'),Math.max(carrerasSem,1),'--s4']];
   const chipR=k=>{const [t,c]=TIPO_RUT[RUTINAS[k].tipo];return `<span class="etq" style="--c:var(${c})">${t}</span>`;};
   const hero=document.createElement('article');hero.className='tarjeta ancha fz-hoy';
   hero.innerHTML=`<div class="fz-hoy-txt"><div class="fz-pre">Hoy te recomiendo${ayuda('rutinas')}</div><h3>${RUTINAS[R.k].nombre}</h3>
@@ -1688,7 +1693,7 @@ function fuerzaPanel(panel){
     <div class="fz-hoy-dib">${DOO.svg(EJ[lista(R.k).ej[0].id])}</div>`;
   panel.appendChild(hero);
   const sem=document.createElement('article');sem.className='tarjeta ancha';
-  sem.innerHTML=`<h3>Tu semana de fuerza y movilidad${ayuda('semana_fz')}</h3><p class="exp">${INV?'Cuenta lo que marques como hecho aquí.':'La fuerza sale de tu reloj (actividades de fuerza); lo demás, de lo que marques como hecho aquí.'} En las últimas 4 semanas registraste <b>${R.f28} sesiones de fuerza</b>${R.f28<8?` (lo recomendable para un corredor son unas 8)`:''}${R.diasF!=null?`; la última fue hace ${R.diasF} días`:''}.</p>
+  sem.innerHTML=`<h3>${INV?'Tu semana':'Tu semana de fuerza y movilidad'}${ayuda('semana_fz')}</h3><p class="exp">${INV?'Cuenta lo que marques como hecho aquí.':'La fuerza sale de tu reloj (actividades de fuerza); lo demás, de lo que marques como hecho aquí.'} En las últimas 4 semanas registraste <b>${R.f28} sesiones de fuerza</b>${INV?(R.f28<12?' (lo ideal son unas 12: 3 por semana, alternando Fuerza A, tren superior y Fuerza B)':''):(R.f28<8?` (lo recomendable para un corredor son unas 8)`:'')}${R.diasF!=null?`; la última fue hace ${R.diasF} días`:''}.</p>
     <div class="fz-metas">${meta.map(([t,v,m,c])=>`<div><span>${t}</span><b>${v}<small> / ${m}</small></b><div class="fz-barra"><i style="width:${Math.min(100,v/m*100)}%;background:var(${c})"></i></div></div>`).join('')}</div>`;
   panel.appendChild(sem);
   const sel=document.createElement('article');sel.className='tarjeta ancha fz-rutina';sel.id='fz-rutina';
@@ -1765,7 +1770,7 @@ const suplHoy=()=>(leerJ('supl')[hoyLocal]||[]);
 
 /* Qué tipo de día es hoy: lo hecho (reloj), lo programado (plan) y la rutina de fuerza que toca */
 function diaHoy(){
-  if(INV){const tipo=leer('dia_hoy','descanso'),man=leer('dia_man','descanso'),R=recomendarRutina();
+  if(INV){const tipo=diaInv('dia_hoy'),man=diaInv('dia_man'),R=recomendarRutina();
     const fz=RUTINAS[R.k].tipo==='fuerza'&&tipo!=='largo';const mh=parseFloat(leer('min_hoy','')),min=mh>0?mh:{largo:150,fuerte:90,suave:45}[tipo]||0;
     return {tipo:fz?masDuro(tipo,'fuerza'):tipo,man,fz,corrio:false,ses:min?{min,t:TIPOS_DIA[tipo].t,intensa:tipo!=='suave'}:null,rut:R.k};}
   const actsHoy=ACTS.filter(a=>a.f===hoyLocal),plan=D.plan||[],planHoy=plan.filter(p=>p.f===hoyLocal),planMan=plan.filter(p=>p.f===sumarDias(hoyLocal,1));
@@ -1776,11 +1781,13 @@ function diaHoy(){
   const ses=run?{min:corrio?Math.round(run.min):minPlan(run),t:corrio?(run.nombre||TIPO[run.tipo]||'Entrenamiento'):(run.t||'Sesión del plan'),hecha:corrio,intensa:corrio?intensaAct(run):esIntensa(run)}:null;
   return {tipo,man:tipoDePlan(planMan),fz,corrio,ses,rut:R.k};}
 
-const selDia=(k,val,titulo)=>`<div class="nu-sel"><span>${titulo}</span><div class="seg" data-sel="${k}">${ORDEN_DIA.filter(t=>k==='dia_man'?t!=='fuerza':true).map(t=>`<button type="button" data-v="${t}" aria-pressed="${t===val}">${TIPOS_DIA[t].t}</button>`).join('')}</div></div>`;
+const ETQ_INV={fuerza:'Gimnasio',descanso:'Descanso',suave:'Correr hasta 1 h',fuerte:'Correr más de 1 h'},OPC_INV={dia_hoy:['fuerza','descanso','suave','fuerte'],dia_man:['descanso','suave','fuerte']};
+const diaInv=k=>{const v=leer(k,'');return OPC_INV[k].includes(v)?v:OPC_INV[k][0];};
+const selDia=(k,val,titulo)=>`<div class="nu-sel"><span>${titulo}</span><div class="seg" data-sel="${k}">${OPC_INV[k].map(t=>`<button type="button" data-v="${t}" aria-pressed="${t===val}">${k==='dia_man'&&t==='descanso'?'Nada especial':ETQ_INV[t]}</button>`).join('')}</div></div>`;
 function selectorInvitada(panel){
   const el=document.createElement('article');el.className='tarjeta ancha nu-dia';
-  el.innerHTML=`<h3>¿Qué tienes hoy?${ayuda('nu_dia')}</h3><p class="exp">Elige lo que vas a entrenar hoy y mañana: la rutina y la comida se ajustan a eso.</p>
-    ${selDia('dia_hoy',leer('dia_hoy','descanso'),'Hoy')}${selDia('dia_man',leer('dia_man','descanso'),'Mañana')}
+  el.innerHTML=`<h3>¿Qué tienes hoy?${ayuda('nu_dia')}</h3><p class="exp">Elige qué haces hoy y si mañana sales a correr: la rutina y la comida se ajustan a eso.</p>
+    ${selDia('dia_hoy',diaInv('dia_hoy'),'Hoy')}${selDia('dia_man',diaInv('dia_man'),'Mañana')}
     <label class="nu-peso">Tu peso de hoy <input type="number" inputmode="decimal" min="35" max="150" step="0.5" value="${pesoKg()}"> kg</label>`;
   el.addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const k=b.parentElement.dataset.sel;guardar(k,b.dataset.v);if(k==='dia_hoy')guardar('min_hoy','');const y=scrollY;render();scrollTo(0,y);});
   el.querySelector('input').addEventListener('change',e=>{const v=parseFloat(e.target.value);if(v>=35&&v<=150){guardar('peso',v);const L=pesosLog();L[hoyLocal]=v;guardar('pesos',JSON.stringify(L));const y=scrollY;render();scrollTo(0,y);}});
@@ -1813,7 +1820,7 @@ function nutricionPanel(panel){
   if(H.man==='largo')notas.push(NUT&&NUT.previo_largo||'Mañana tienes sesión larga: suma 1 porción de carbohidrato en la cena.');
   if(!INV&&(H.tipo==='fuerte'||H.tipo==='largo'))notas.push('Día fuerte: tu plan permite 1 porción extra de carbohidrato y los dos snacks.');
   if(INV&&enDeficit())notas.unshift(H.tipo==='fuerte'||H.tipo==='largo'?'<b>Hoy no recortes:</b> los días exigentes se come completo, para rendir y recuperarte. El déficit se hace en los días suaves.':'<b>Día de déficit suave:</b> menos carbohidrato que un día normal y más proteína, para bajar de peso sin perder músculo.');
-  hoy.innerHTML=`<div class="fz-pre">Hoy${ayuda('nu_hoy')}</div><h3>Día de ${T.t.toLowerCase()}${H.fz&&H.tipo!=='fuerza'?' + fuerza':''}</h3>
+  hoy.innerHTML=`<div class="fz-pre">Hoy${ayuda('nu_hoy')}</div><h3>${INV?{fuerza:'Día de gimnasio',descanso:'Día de descanso',suave:'Día de correr (hasta 1 h)',fuerte:'Día de correr más de 1 h'}[H.tipo]||'Día de '+T.t.toLowerCase():`Día de ${T.t.toLowerCase()}${H.fz&&H.tipo!=='fuerza'?' + fuerza':''}`}</h3>
     <p class="exp">${INV?`Para ${n1(peso)} kg`:`Con ${n1(peso)} kg${H.ses?` y ${H.ses.hecha?'lo que hiciste':'lo que tienes en el plan'}: ${H.ses.t} (${hm(H.ses.min/60)})`:''}`}, lo que pide el día según las guías de nutrición deportiva${INV?` (unas ${n0(N.kcal[0])}–${n0(N.kcal[1])} kcal)`:''}:</p>
     <div class="nu-macros">${filas}</div>${notas.length?`<p class="lectura">${notas.join(' ')}</p>`:''}${bloqueMomentos(H)}`;
   panel.appendChild(hoy);
@@ -1948,14 +1955,15 @@ function invitadaComidas(panel,N){
 }
 function invitadaGuia(panel){
   const el=document.createElement('article');el.className='tarjeta ancha';
-  el.innerHTML=`<h3>Para cuidar como corredora${ayuda('nu_mujer')}</h3><ul class="nu-guia">
-    <li><b>Hierro.</b> Correr y la regla gastan hierro, y en altura se necesita más. Carnes, legumbres y hojas verdes con algo de vitamina C (limón, pimiento). Pide un análisis con <b>ferritina</b>.</li>
-    <li><b>Calcio y vitamina D.</b> Unos 1.000 mg de calcio al día: 3 porciones de lácteos o equivalentes. Protegen los huesos del impacto.</li>
+  el.innerHTML=`<h3>Para cuidarte${ayuda('nu_mujer')}</h3><ul class="nu-guia">
+    <li><b>Hierro.</b> La regla gasta hierro, correr también, y en altura se necesita más. Carnes, legumbres y hojas verdes con algo de vitamina C (limón, pimiento). Pide un análisis con <b>ferritina</b>.</li>
+    <li><b>Calcio y vitamina D.</b> Unos 1.000 mg de calcio al día: 3 porciones de lácteos o equivalentes. Junto con la fuerza, protegen los huesos.</li>
     <li><b>Tu ciclo como señal.</b> Si la regla se vuelve irregular o desaparece al entrenar más, es la señal más clara de que comes menos de lo que gastas. Consúltalo con un médico, no es normal.</li>
     <li><b>Hambre en la semana antes de la regla.</b> Es normal tener más apetito: el cuerpo gasta un poco más. Come.</li>
     <li><b>Proteína repartida.</b> Unos 20 a 25 g en cada comida (3 o 4 al día) rinden más que todo junto en la cena.</li>
-    <li><b>No entrenes en ayunas lo exigente.</b> Series, cuestas o más de 1 h: come algo antes.</li>
-    ${META?`<li><b>Cuándo frenar el déficit.</b> Si la regla se atrasa o falta, si duermes peor, si estás cansada todo el día, si te lesionas o si tus tiempos empeoran: vuelve a comer lo normal (sin déficit) y consúltalo. Bajar de peso no vale una lesión.</li>`:''}</ul>
+    <li><b>No vayas al gimnasio en ayunas.</b> Come algo 1 a 2 h antes: rindes más y proteges el músculo.</li>
+    <li><b>Cuando corras con Diego.</b> A un ritmo en el que puedan conversar. Si pasa de 1 h 15, lleva agua y algo de carbohidrato (un gel o un banano).</li>
+    ${META?`<li><b>Cuándo frenar el déficit.</b> Si la regla se atrasa o falta, si duermes peor, si estás cansada todo el día, si te lesionas o si rindes menos en el gimnasio: vuelve a comer lo normal (sin déficit) y consúltalo. Bajar de peso no vale una lesión.</li>`:''}</ul>
     <p class="aviso-nu">Es una guía general armada con las recomendaciones de nutrición deportiva, no un plan personal. Para ajustarlo a ti, lo ideal es una consulta con una nutricionista deportiva.</p>`;
   panel.appendChild(el);
 }
@@ -1966,7 +1974,7 @@ if(EN){delete paneles.nutri;document.querySelector('.pestanas [data-t="nutri"]')
 if(INV){['semana','rend','desc','perf','plan'].forEach(k=>{delete paneles[k];document.querySelector(`.pestanas [data-t="${k}"]`).remove();document.getElementById('p-'+k).remove();});if(!paneles[pestana])pestana='fuerza';}
 if(EN){delete paneles.fuerza;document.querySelector('.pestanas [data-t="fuerza"]').remove();if(pestana==='fuerza')pestana='semana';}  // la vista del entrenador no lleva esta pestaña
 const INTRO={nutri:INV?'Nutrición: cuánto comer según lo que entrenas hoy, con las recomendaciones de nutrición deportiva para tu peso.':'Nutrición: tu plan de alimentación cruzado con lo que gastas y entrenas según el reloj.',rend:'Rendimiento: cuánto entrenas y cómo responde tu cuerpo al correr.',desc:'Descanso: cómo duermes y cuánto te recuperas día a día.',perf:'Performance: el equilibrio entre la carga que haces y lo preparado que estás para asumirla.',plan:'Plan: lo que tu entrenador programó en TrainingPeaks frente a lo que hiciste.',semana:'Semana: trabajo, entrenamiento y recuperación día a día, para planificar juntos.',fuerza:'Fuerza y movilidad: qué rutina te conviene hoy y cómo hacer cada ejercicio, con prioridad en tobillo, Aquiles y espalda baja.'};
-if(INV)INTRO.fuerza='Fuerza y movilidad: qué rutina te conviene hoy y cómo hacer cada ejercicio. Pensada para correr: piernas, tobillo, core y tren superior.';
+if(INV)INTRO.fuerza='Fuerza y movilidad: qué rutina te toca hoy en el gimnasio y cómo hacer cada ejercicio. Incluye prevención para los días que sales a correr.';
 if(EN)Object.assign(INTRO,{semana:'Semana: trabajo, entrenamiento y recuperación de Diego día a día, para planificar.',rend:'Rendimiento: cuánto entrena Diego y cómo responde su cuerpo al correr.',desc:'Recuperación: cómo duerme Diego y cuánto se recupera día a día.',perf:'Carga y forma: el equilibrio entre la carga que hace y lo preparado que está para asumirla.',plan:'Plan: lo que el entrenador programó frente a lo que Diego hizo.'});
 function render(){
   ocultar();
