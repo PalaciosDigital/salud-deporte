@@ -341,6 +341,24 @@ html.v-inv .doo .esterilla{fill:#f6c9d4}
 @media (prefers-color-scheme:dark){html.v-inv:where(:not([data-theme="light"])) .doo{--cp:#f0a3b6;--atr:#6b3346;--piel:#f0a3b6}}
 html.v-inv #candado form{border:0;border-radius:24px;box-shadow:0 2px 4px rgba(110,20,48,.06),0 18px 40px rgba(140,29,64,.14)}
 html.v-inv #candado button{background:linear-gradient(135deg,#8c1d40,#b03a5b);color:#fff}
+/* ===== Porciones (solo invitada) ===== */
+.po-platos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:8px 0}
+.po-platos figure{margin:0;background:var(--plano);border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.po-platos figcaption{font-size:var(--t-epi);color:var(--tinta2);text-align:center}.po-platos figcaption b{display:block;color:var(--tinta);font-size:var(--t-base)}
+.po-plato{width:100%;max-width:300px;height:auto}.po-borde{fill:var(--superficie);stroke:var(--eje);stroke-width:2}
+.po-t{font:700 9.5px system-ui,sans-serif;fill:#fff}.po-t.s{font-size:9px;fill:#5c3b00}.po-t.o{font-size:10px;fill:var(--tinta2)}.po-vaso{fill:#bfe0f5;stroke:#8cc3e6;stroke-width:1.5}
+.po-manos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.po-manos>div,.po-comidas>div,.po-ej>div{background:var(--plano);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:4px;font-size:var(--t-epi)}
+.po-manos i{font-style:normal;font-size:38px;line-height:1}.po-manos>div>b{font-size:var(--t-h3)}.po-manos span b{color:var(--s1)}.po-manos small{color:var(--tenue)}
+.po-comidas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.po-comidas b{font-size:var(--t-base)}
+.po-comidas ul{margin:4px 0 0;padding-left:1.1em;line-height:1.5}
+.po-cuenta{display:flex;gap:6px;flex-wrap:wrap}.po-cuenta i{font-style:normal;font-weight:700;font-size:12px;color:#fff;border-radius:999px;padding:2px 9px}
+.po-listas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.po-listas>div{background:var(--plano);border-radius:16px;padding:12px 14px;border-top:5px solid var(--c);font-size:var(--t-epi)}
+.po-listas ul{margin:6px 0 0;padding-left:1.1em;line-height:1.5}.po-listas li{margin-bottom:3px}
+.po-ej{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.po-ej p{margin:0;line-height:1.45}.po-ej span{font-weight:700;color:var(--s1);margin-top:auto}
+@media (max-width:767px){.po-platos,.po-manos,.po-comidas,.po-listas{grid-template-columns:repeat(2,minmax(0,1fr))}.po-ej{grid-template-columns:1fr}}
+@media (max-width:480px){.po-platos,.po-comidas,.po-listas{grid-template-columns:1fr}}
 /* ===== Fuerza y movilidad (solo atleta) ===== */
 .fz-hoy{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:18px;align-items:center;background:linear-gradient(135deg,rgba(42,120,214,.10),rgba(27,175,122,.08)),var(--superficie)!important}
 .fz-pre{font-size:var(--t-epi);text-transform:uppercase;letter-spacing:.06em;color:var(--tinta2);font-weight:600;display:flex;align-items:center}
@@ -444,6 +462,7 @@ html.v-inv #candado button{background:linear-gradient(135deg,#8c1d40,#b03a5b);co
       <button role="tab" data-t="plan">Plan</button>
       <button role="tab" data-t="fuerza">Fuerza y movilidad</button>
       <button role="tab" data-t="nutri">Nutrición</button>
+      <button role="tab" data-t="porciones">Porciones</button>
     </nav>
     <div class="periodo" id="periodo">
       <span>Periodo de los gráficos</span>
@@ -462,6 +481,7 @@ html.v-inv #candado button{background:linear-gradient(135deg,#8c1d40,#b03a5b);co
   <section id="p-plan" class="rejilla" hidden></section>
   <section id="p-fuerza" class="rejilla" hidden></section>
   <section id="p-nutri" class="rejilla" hidden></section>
+  <section id="p-porciones" class="rejilla" hidden></section>
 
   <footer>Datos de Garmin Connect (Forerunner 965). Plan de TrainingPeaks y marcas de Strava cuando están conectados. Se actualiza solo cada hora de 6:15 a 22:15; recarga la página para ver lo último. Las valoraciones son orientativas, no un consejo médico. <a href="#" id="olvidar" style="color:inherit">Olvidar contraseña en este dispositivo</a></footer>
 </div>
@@ -557,6 +577,12 @@ const GLOS={
   nu_largas:['Combustible en sesiones largas','Para cada sesión larga, lo que indica tu plan por hora: hasta 1 h 15 solo agua; de 1 h 15 a 2 h, 30 g de carbohidrato, 500 ml y 300 mg de sodio por hora; más de 2 h, 60 g, 500 a 700 ml y 500 mg.','Un gel suele tener 20 a 30 g de carbohidrato. Sudor: lo que estima el reloj que perdiste; si es mucho más que lo que tomaste, bebe más en la próxima.'],
   nu_consulta:['Preguntas para la consulta','Preguntas que salen de cruzar tu plan con los datos del reloj, para llevarlas a tu nutricionista.','Se actualizan solas con tus datos.'],
   nu_meta:['Meta de peso','Tu peso de cada día (lo anotas arriba) frente a la meta y al ritmo recomendado: 0,25 a 0,5 kg por semana.','Línea punteada: el ritmo recomendado (0,35 kg por semana). Franja: la meta. Bajar más de 0,7 kg por semana hace perder músculo y energía; el plan te avisará para que comas más. El peso sube y baja con el agua y el ciclo: mira la tendencia de varias semanas, no un día.'],
+  po_plato:['Plato modelo','Una guía visual para servirte sin contar: la proporción de cada grupo en el plato.','Gimnasio o descanso: ½ verduras, ¼ proteína, ¼ carbohidrato. Correr más de 1 h: tercios, con más carbohidrato. La grasa siempre en poca cantidad.'],
+  po_mano:['Medir con la mano','Un método usado por nutricionistas deportivos para estimar porciones sin balanza.','Puño = 2 porciones de carbohidrato · palma = 3 de proteína · pulgar = 1 de grasa · dos manos = verduras. Es aproximado: al principio puedes comprobarlo con una taza medidora.'],
+  po_hoy:['Comidas de hoy','Tus porciones de cada comida según el día que elegiste, pasadas a medidas de la mano.','Se recalculan con tu peso y el tipo de día. Puedes mover porciones de una comida a otra del mismo día.'],
+  po_lista:['Lista de equivalencias','Alimentos que aportan más o menos lo mismo: 1 línea = 1 porción del grupo.','Carbohidrato ≈ 15–20 g · proteína ≈ 7 g · grasa ≈ 5 g por porción. Todo medido cocido.'],
+  po_ejemplos:['Ejemplos','Platos armados con las porciones de un día de gimnasio.','Úsalos como idea: cambia cualquier alimento por otro del mismo grupo de la lista.'],
+  po_errores:['Errores comunes','Lo que más hace que las porciones se pasen sin darte cuenta.','Casi siempre son el aceite, las salsas, las bebidas y repetir carbohidrato en el mismo plato.'],
   nu_reparto:['Reparto por comidas','Cómo repartir las porciones del día en 4 comidas.','Son valores de referencia para tu peso y el día que elegiste arriba. Puedes mover porciones entre comidas.'],
   nu_mujer:['Para cuidarte','Lo que más cambia la nutrición de una mujer que entrena: hierro, calcio, vitamina D y el ciclo menstrual como señal de energía.','Que la regla falte o se vuelva irregular al entrenar más no es normal: es la señal más clara de energía baja. Consúltalo con un médico.'],
   rutinas:['Rutina recomendada','Se elige cada día cruzando tu preparación, el plan de tu entrenador (hoy y mañana), si ya corriste y cuántos días llevas sin hacer fuerza.','Fuerza en días de calidad o sin carrera, nunca el día antes de series o tirada larga · Estiramiento después de cada carrera · Movilidad si la preparación está bajo 25. Puedes abrir cualquier otra rutina con los botones.'],
@@ -1950,7 +1976,7 @@ function invitadaComidas(panel,N){
   el.innerHTML=`<h3>Cómo repartirlo en el día${ayuda('nu_reparto')}</h3><p class="exp">Porciones de una lista de intercambios: 1 porción de carbohidrato = 1 rebanada de pan, ½ taza de arroz o pasta cocidos, 1 papa mediana o 1 fruta. 1 porción de proteína = 30 g de pollo o pescado, 1 huevo o 2 cucharadas de yogur griego.</p>
     <div class="tabla-scroll"><table><thead><tr><th>Comida</th><th>Carbohidrato</th><th>Proteína</th><th style="text-align:left">Ejemplo</th></tr></thead><tbody>
     ${C.map(([t,c,p],i)=>`<tr><td>${t}</td><td>${fC(c)} porciones</td><td>${fP(p)} porciones</td><td style="text-align:left">${['Avena con fruta y yogur griego, o pan con huevos','Arroz o quinoa, pollo o pescado, ensalada y aguacate','Fruta con yogur, o galletas de arroz con queso','Papa o camote, pescado o huevos, verduras'][i]}</td></tr>`).join('')}
-    </tbody></table></div><p class="lectura">Verduras y frutos rojos libres en todas las comidas. Si hoy entrenas, mueve parte del carbohidrato a la comida de antes y la de después.</p>`;
+    </tbody></table></div><p class="lectura">Verduras y frutos rojos libres en todas las comidas. Si hoy entrenas, mueve parte del carbohidrato a la comida de antes y la de después. <b>¿No sabes cuánto es una porción?</b> Mira la pestaña Porciones.</p>`;
   panel.appendChild(el);
 }
 function invitadaGuia(panel){
@@ -1968,12 +1994,85 @@ function invitadaGuia(panel){
   panel.appendChild(el);
 }
 
+/* ---------- Porciones (solo página invitada): cómo armar el plato y medir sin balanza ---------- */
+const REPARTO=[['Desayuno',.3,.3,1],['Almuerzo',.3,.3,1],['Media tarde',.15,.15,1],['Cena',.25,.25,1]];
+const repartoDia=N=>REPARTO.map(([t,c,p,g])=>({t,c:Math.max(1,Math.round((N.cho[0]+N.cho[1])/2*c/POR.c.g)),p:Math.max(1,Math.round((N.pro[0]+N.pro[1])/2*p/POR.p.g)),g}));
+const medio=x=>{const r=Math.round(x*2)/2,e=Math.floor(r);return (e?e:'')+(r-e?'½':'')||'0';};
+const enManos=m=>[`${medio(m.c/2)} ${m.c/2>1?'puños':'puño'} de carbohidrato`,`${medio(m.p/3)} ${m.p/3>1.25?'palmas':'palma'} de proteína`,`${m.g} ${m.g>1?'pulgares':'pulgar'} de grasa`];
+function platoSVG(partes){  // partes: [fracción, color, texto]
+  let a=-Math.PI/2,out='';const cx=100,cy=100,r=78;
+  partes.forEach(([f,c,t])=>{const b=a+f*2*Math.PI,l=f>.5?1:0,x1=cx+r*Math.cos(a),y1=cy+r*Math.sin(a),x2=cx+r*Math.cos(b),y2=cy+r*Math.sin(b),m=(a+b)/2;
+    out+=`<path d="M${cx},${cy} L${x1.toFixed(1)},${y1.toFixed(1)} A${r},${r} 0 ${l} 1 ${x2.toFixed(1)},${y2.toFixed(1)} Z" fill="${c}" stroke="#fff" stroke-width="3"/>`;
+    out+=`<text x="${(cx+r*.55*Math.cos(m)).toFixed(1)}" y="${(cy+r*.55*Math.sin(m)).toFixed(1)}" text-anchor="middle" dominant-baseline="middle" class="po-t">${t.split('|').map((s,i)=>`<tspan x="${(cx+r*.55*Math.cos(m)).toFixed(1)}" dy="${i?'1.15em':(t.includes('|')?'-.55em':'0')}">${s}</tspan>`).join('')}</text>`;a=b;});
+  return `<svg viewBox="0 0 250 200" class="po-plato" role="img" aria-label="Plato modelo"><circle cx="100" cy="100" r="92" class="po-borde"/>${out}
+    <circle cx="214" cy="52" r="17" fill="#e9c46a"/><text x="214" y="52" text-anchor="middle" dominant-baseline="middle" class="po-t s">grasa</text>
+    <rect x="200" y="112" width="28" height="48" rx="5" class="po-vaso"/><text x="214" y="176" text-anchor="middle" class="po-t o">agua</text></svg>`;}
+
+function porcionesPanel(panel){
+  const H=diaHoy(),N=necesidad(H.tipo),R=repartoDia(N);
+  const VER='#7fb77e',PRO='#b03a5b',CAR='#d9a05b';
+  const a=document.createElement('article');a.className='tarjeta ancha';
+  a.innerHTML=`<h3>Arma tu plato${ayuda('po_plato')}</h3><p class="exp">La forma más fácil de comer bien sin pesar nada: divide el plato antes de servirte.</p>
+    <div class="po-platos"><figure>${platoSVG([[.5,VER,'Verduras|½ plato'],[.25,PRO,'Proteína|¼'],[.25,CAR,'Carbohidrato|¼']])}<figcaption><b>Día de gimnasio o descanso</b>Mitad verduras, un cuarto proteína, un cuarto carbohidrato y un toque de grasa.</figcaption></figure>
+    <figure>${platoSVG([[1/3,VER,'Verduras|⅓'],[1/3,PRO,'Proteína|⅓'],[1/3,CAR,'Carbohidrato|⅓']])}<figcaption><b>Día de correr más de 1 h</b>Más carbohidrato para rendir y recuperarte: el plato en tercios.</figcaption></figure></div>
+    <ol class="nu-preg"><li>Sirve primero las verduras, luego la proteína y al final el carbohidrato.</li><li>Usa un plato normal (unos 23 cm), no uno grande.</li><li>La grasa va aparte: un chorrito de aceite, unas rodajas de aguacate o un puñito de frutos secos.</li><li>Acompaña con agua, limonada o agua aromática sin azúcar.</li></ol>`;
+  panel.appendChild(a);
+
+  const b=document.createElement('article');b.className='tarjeta ancha';
+  b.innerHTML=`<h3>Mide con tu mano${ayuda('po_mano')}</h3><p class="exp">Tu mano siempre va contigo y es proporcional a tu cuerpo. Todo se mide ya cocinado.</p>
+    <div class="po-manos">
+      <div><i>✊</i><b>1 puño</b><span>= 1 taza = <b>2 porciones de carbohidrato</b></span><small>Arroz, pasta, quinoa, papa, mote o fruta picada.</small></div>
+      <div><i>🤚</i><b>1 palma</b><span>(tamaño y grosor, sin los dedos) ≈ 90 g = <b>3 porciones de proteína</b></span><small>Pollo, pescado, carne magra o tofu.</small></div>
+      <div><i>👍</i><b>1 pulgar</b><span>= 1 cucharadita = <b>1 porción de grasa</b></span><small>Aceite, mantequilla de maní o semillas.</small></div>
+      <div><i>🤲</i><b>2 manos abiertas</b><span>= <b>verduras</b>, sin límite</span><small>Ensalada, verduras al vapor o salteadas.</small></div></div>`;
+  panel.appendChild(b);
+
+  const c=document.createElement('article');c.className='tarjeta ancha';
+  c.innerHTML=`<h3>Tus comidas de hoy, en manos${ayuda('po_hoy')}</h3><p class="exp">Para ${n1(pesoKg())} kg y un día de ${({fuerza:'gimnasio',descanso:'descanso',suave:'correr hasta 1 h',fuerte:'correr más de 1 h'})[H.tipo]||TIPOS_DIA[H.tipo].t.toLowerCase()}${enDeficit()?', con el déficit para tu meta':''}. Cambia el día en la pestaña Nutrición.</p>
+    <div class="po-comidas">${R.map(m=>`<div><b>${m.t}</b><span class="po-cuenta"><i style="background:${CAR}">${m.c} C</i><i style="background:${PRO}">${m.p} P</i><i style="background:#e9c46a">${m.g} G</i></span><ul>${enManos(m).map(x=>`<li>${x}</li>`).join('')}<li>verduras libres</li></ul></div>`).join('')}</div>
+    <p class="lectura">C = porciones de carbohidrato · P = de proteína · G = de grasa. Si no comes una porción en una comida, puedes pasarla a otra del mismo día.</p>`;
+  panel.appendChild(c);
+
+  const L={c:['1 rebanada de pan o ½ pan de sal','½ taza de arroz, pasta, quinoa o mote cocidos','1 papa mediana o ½ taza de camote o yuca','⅓ de verde o maduro (80 g)','2 cucharadas (¼ taza) de avena o granola','1 tortilla de maíz o 3 galletas de arroz','½ taza de choclo','½ taza de lenteja, fréjol o garbanzo (también suma proteína)','1 fruta mediana, 1 banano pequeño o 2 mandarinas','1 taza de papaya, piña o sandía picada'],
+    p:['30 g de pollo, pescado, carne magra o camarón (⅓ de palma)','1 huevo entero o 3 claras','¼ de lata de atún en agua','30 g de queso fresco bajo en grasa','2 cucharadas de yogur griego natural','1 taza de leche o yogur descremado','50 g de tofu','1 cucharada de proteína en polvo (1 scoop = 3 porciones)'],
+    g:['1 cucharadita de aceite de oliva','¼ de aguacate pequeño','10 almendras o maní','1 cucharada de chía, linaza o semillas','2 cucharaditas de mantequilla de maní','10 aceitunas','3 cuadritos de chocolate 70 %'],
+    v:['Lechuga, espinaca, rúcula','Tomate, pepino, pimiento','Brócoli, coliflor, vainitas','Zanahoria, zucchini, zapallo','Champiñones, cebolla, col','Frutos rojos (fresas, moras, arándanos) también son libres']};
+  const d=document.createElement('article');d.className='tarjeta ancha';
+  d.innerHTML=`<h3>Qué cuenta como 1 porción${ayuda('po_lista')}</h3><p class="exp">Cada línea es 1 porción: puedes cambiar una por otra del mismo grupo.</p>
+    <div class="po-listas">${[['c','Carbohidrato',CAR],['p','Proteína',PRO],['g','Grasa','#e9c46a'],['v','Verduras · libres',VER]].map(([k,t,col])=>`<div style="--c:${col}"><b>${t}</b><ul>${L[k].map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>
+    <p class="lectura"><b>Ojo:</b> papa, yuca, verde, maduro, choclo y mote <b>no son verdura</b>: son carbohidrato.</p>`;
+  panel.appendChild(d);
+
+  const E=[['Desayuno','2 huevos revueltos con tomate y cebolla, 1 rebanada de pan integral, 1 taza de papaya picada y 2 cucharadas de yogur griego.','2 C · 3 P · 0 G'],
+    ['Almuerzo','1 palma de pollo a la plancha, 1 puño de arroz o quinoa, ensalada grande y ¼ de aguacate.','2 C · 3 P · 1 G'],
+    ['Antes del gimnasio','1 banano pequeño y 1 yogur griego pequeño (o 2 galletas de arroz con queso).','1 C · 2 P · 0 G'],
+    ['Cena','1 palma de pescado al horno, 1 papa mediana y verduras salteadas con 1 cucharadita de aceite.','1 C · 3 P · 1 G'],
+    ['Comer fuera','Pide ceviche, pollo o pescado a la plancha con ensalada y una sola guarnición (arroz o papa). Usa el plato modelo.','Mitad verduras'],
+    ['Antojo dulce','3 cuadritos de chocolate 70 % o fruta con yogur griego. Mejor después de una comida que solo.','1 G o 1 C + 1 P']];
+  const e=document.createElement('article');e.className='tarjeta ancha';
+  e.innerHTML=`<h3>Ejemplos de platos${ayuda('po_ejemplos')}</h3><div class="po-ej">${E.map(([t,x,k])=>`<div><b>${t}</b><p>${x}</p><span>${k}</span></div>`).join('')}</div>`;
+  panel.appendChild(e);
+
+  const f=document.createElement('article');f.className='tarjeta ancha';
+  f.innerHTML=`<h3>Errores comunes${ayuda('po_errores')}</h3><ul class="nu-guia">
+    <li><b>El aceite de cocinar cuenta.</b> 1 cucharada sopera son 3 porciones de grasa. Mide con cucharadita o usa aceite en spray.</li>
+    <li><b>Las salsas son grasa.</b> 1 cucharada de mayonesa o salsa rosada ≈ 2 porciones.</li>
+    <li><b>Los jugos y bebidas suman.</b> Un vaso de jugo es 1 o 2 porciones de carbohidrato; la fruta entera llena más.</li>
+    <li><b>Dos carbohidratos en el mismo plato.</b> Arroz + papa + maduro triplica la porción: elige uno.</li>
+    <li><b>Frutos secos «a puñados».</b> Un puñito de 10 almendras es 1 porción; la funda entera, 10.</li>
+    <li><b>Se mide en cocido.</b> ½ taza de arroz cocido, no crudo (el crudo rinde el triple).</li>
+    <li><b>Si te quedas con hambre,</b> primero más verduras y proteína, no más carbohidrato.</li>
+    <li><b>No te obsesiones con exactitud.</b> Lo que cuenta es la semana, no un plato perfecto.</li></ul>`;
+  panel.appendChild(f);
+}
+
 /* ---------- render ---------- */
-const paneles={semana:semanaPanel,rend:p=>{rendimiento(p);stravaPanel(p);},desc:descanso,perf:performance,plan:planPanel,fuerza:fuerzaPanel,nutri:nutricionPanel};
+const paneles={semana:semanaPanel,rend:p=>{rendimiento(p);stravaPanel(p);},desc:descanso,perf:performance,plan:planPanel,fuerza:fuerzaPanel,nutri:nutricionPanel,porciones:porcionesPanel};
+if(!INV){delete paneles.porciones;document.querySelector('.pestanas [data-t="porciones"]').remove();document.getElementById('p-porciones').remove();if(pestana==='porciones')pestana=EN?'semana':'rend';}  // guía de porciones: solo página invitada
 if(EN){delete paneles.nutri;document.querySelector('.pestanas [data-t="nutri"]').remove();if(pestana==='nutri')pestana='semana';}  // nutrición: solo atleta
 if(INV){['semana','rend','desc','perf','plan'].forEach(k=>{delete paneles[k];document.querySelector(`.pestanas [data-t="${k}"]`).remove();document.getElementById('p-'+k).remove();});if(!paneles[pestana])pestana='fuerza';}
 if(EN){delete paneles.fuerza;document.querySelector('.pestanas [data-t="fuerza"]').remove();if(pestana==='fuerza')pestana='semana';}  // la vista del entrenador no lleva esta pestaña
-const INTRO={nutri:INV?'Nutrición: cuánto comer según lo que entrenas hoy, con las recomendaciones de nutrición deportiva para tu peso.':'Nutrición: tu plan de alimentación cruzado con lo que gastas y entrenas según el reloj.',rend:'Rendimiento: cuánto entrenas y cómo responde tu cuerpo al correr.',desc:'Descanso: cómo duermes y cuánto te recuperas día a día.',perf:'Performance: el equilibrio entre la carga que haces y lo preparado que estás para asumirla.',plan:'Plan: lo que tu entrenador programó en TrainingPeaks frente a lo que hiciste.',semana:'Semana: trabajo, entrenamiento y recuperación día a día, para planificar juntos.',fuerza:'Fuerza y movilidad: qué rutina te conviene hoy y cómo hacer cada ejercicio, con prioridad en tobillo, Aquiles y espalda baja.'};
+const INTRO={porciones:'Porciones: cómo armar tu plato y medir lo que comes con la mano, sin balanza.',nutri:INV?'Nutrición: cuánto comer según lo que entrenas hoy, con las recomendaciones de nutrición deportiva para tu peso.':'Nutrición: tu plan de alimentación cruzado con lo que gastas y entrenas según el reloj.',rend:'Rendimiento: cuánto entrenas y cómo responde tu cuerpo al correr.',desc:'Descanso: cómo duermes y cuánto te recuperas día a día.',perf:'Performance: el equilibrio entre la carga que haces y lo preparado que estás para asumirla.',plan:'Plan: lo que tu entrenador programó en TrainingPeaks frente a lo que hiciste.',semana:'Semana: trabajo, entrenamiento y recuperación día a día, para planificar juntos.',fuerza:'Fuerza y movilidad: qué rutina te conviene hoy y cómo hacer cada ejercicio, con prioridad en tobillo, Aquiles y espalda baja.'};
 if(INV)INTRO.fuerza='Fuerza y movilidad: qué rutina te toca hoy en el gimnasio y cómo hacer cada ejercicio. Incluye prevención para los días que sales a correr.';
 if(EN)Object.assign(INTRO,{semana:'Semana: trabajo, entrenamiento y recuperación de Diego día a día, para planificar.',rend:'Rendimiento: cuánto entrena Diego y cómo responde su cuerpo al correr.',desc:'Recuperación: cómo duerme Diego y cuánto se recupera día a día.',perf:'Carga y forma: el equilibrio entre la carga que hace y lo preparado que está para asumirla.',plan:'Plan: lo que el entrenador programó frente a lo que Diego hizo.'});
 function render(){
@@ -1988,7 +2087,7 @@ function render(){
   const alto=Math.max(...Object.keys(paneles).map(k=>document.getElementById('p-'+k).offsetHeight));
   Object.keys(paneles).forEach(k=>{const p=document.getElementById('p-'+k);p.style.minHeight=alto+'px';p.hidden=k!==pestana;p.innerHTML='';});
   paneles[pestana](document.getElementById('p-'+pestana));
-  document.getElementById('periodo').hidden=pestana==='semana'||pestana==='fuerza'||pestana==='nutri';
+  document.getElementById('periodo').hidden=pestana==='semana'||pestana==='fuerza'||pestana==='nutri'||pestana==='porciones';
   if(!EN){const nav=document.querySelector('.pestanas'),act=nav.querySelector('[aria-selected="true"]');if(act&&nav.scrollWidth>nav.clientWidth)nav.scrollLeft=act.offsetLeft-(nav.clientWidth-act.offsetWidth)/2;}  // en el celular, la pestaña activa siempre a la vista
   aTercera(document.querySelector('.envoltura'));
   requestAnimationFrame(()=>Object.keys(paneles).forEach(k=>document.getElementById('p-'+k).style.minHeight=''));
