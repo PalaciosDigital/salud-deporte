@@ -348,6 +348,28 @@ html.v-inv #candado button{background:linear-gradient(135deg,#8c1d40,#b03a5b);co
 .nu-platos span{font-weight:700;text-transform:uppercase;letter-spacing:.05em;font-size:12px;color:var(--tinta2)}.nu-platos b{font-size:var(--t-base);line-height:1.3}
 .nu-platos b.tx{font-size:var(--t-epi);font-weight:500;line-height:1.5}.nu-platos ul{margin:4px 0;padding-left:1.1em;line-height:1.45}
 .nu-otro{margin-top:auto;align-self:flex-start;font:inherit;font-size:12px;font-weight:600;border:0;border-radius:999px;padding:5px 11px;background:var(--superficie);color:var(--s1);box-shadow:inset 0 0 0 1.5px var(--eje);cursor:pointer}
+/* ===== Guía con lupa (página invitada) ===== */
+html.tour-on{overflow:hidden}
+#tour{position:fixed;inset:0;z-index:60}
+#tour .tg-luz{position:fixed;box-shadow:0 0 0 3px rgba(255,255,255,.95),0 0 0 9px rgba(232,135,159,.55),0 0 0 200vmax rgba(38,8,20,.74);transition:left .45s cubic-bezier(.3,1.3,.5,1),top .45s cubic-bezier(.3,1.3,.5,1),width .45s cubic-bezier(.3,1.3,.5,1),height .45s cubic-bezier(.3,1.3,.5,1),border-radius .45s;pointer-events:none;animation:tgPulso 2.2s ease-in-out infinite}
+#tour .tg-luz::after{content:"";position:absolute;right:-24px;bottom:-24px;width:30px;height:9px;border-radius:5px;background:linear-gradient(#e8879f,#b03a5b);transform:rotate(45deg);transform-origin:left center;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+@keyframes tgPulso{50%{box-shadow:0 0 0 3px rgba(255,255,255,.95),0 0 0 14px rgba(232,135,159,.35),0 0 0 200vmax rgba(38,8,20,.74)}}
+#tour .tg-globo{position:fixed;width:min(340px,calc(100vw - 24px));box-sizing:border-box;background:linear-gradient(160deg,#9b2448,#6e1430);color:#fff;border-radius:18px;padding:16px 18px 14px;box-shadow:0 14px 40px rgba(40,5,18,.45);font-size:var(--t-epi);line-height:1.5;transition:top .4s ease,left .4s ease;animation:tgEntra .35s ease}
+@keyframes tgEntra{from{opacity:0;transform:translateY(6px) scale(.97)}}
+#tour .tg-globo::before{content:"";position:absolute;left:var(--flecha,50%);width:16px;height:16px;margin-left:-8px;background:#8a1e40;transform:rotate(45deg);display:none}
+#tour .tg-globo.abajo::before{display:block;top:-7px;background:#9b2448}
+#tour .tg-globo.arriba::before{display:block;bottom:-7px;background:#6e1430}
+#tour .tg-globo>b{display:block;font-family:var(--serif);font-style:italic;font-size:21px;line-height:1.2;margin:2px 30px 6px 0}
+#tour .tg-globo p{margin:0}#tour .tg-globo p b{color:#ffd3de}
+#tour .tg-x{position:absolute;top:8px;right:10px;width:32px;height:32px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+#tour .tg-pasos{display:flex;gap:4px;margin-bottom:10px}#tour .tg-pasos i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.3);transition:width .3s}
+#tour .tg-pasos i.ya{background:rgba(255,255,255,.65)}#tour .tg-pasos i.on{width:18px;background:#fff}
+#tour .tg-bot{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+#tour .tg-bot button{font:inherit;font-weight:700;border:0;border-radius:999px;padding:8px 16px;cursor:pointer}
+#tour .tg-sig{background:#fff;color:#7a1735}#tour .tg-atras{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.5)}
+.tg-abrir{font:inherit;font-size:13px;font-weight:600;border:0;border-radius:999px;padding:7px 14px;background:var(--lavado);color:#8c1c40;cursor:pointer;align-self:center}
+.tg-abrir span{font-size:15px}
+@media (prefers-reduced-motion:reduce){#tour .tg-luz,#tour .tg-globo{transition:none;animation:none}}
 /* ===== Porciones (solo invitada) ===== */
 .po-platos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:8px 0}
 .po-platos figure{margin:0;background:var(--plano);border-radius:18px;padding:12px;display:flex;flex-direction:column;align-items:center;gap:6px}
@@ -2207,6 +2229,66 @@ document.addEventListener('contextrestored',e=>{if(e.target.tagName==='CANVAS')r
 document.addEventListener('contextlost',e=>{if(e.target.tagName==='CANVAS')e.preventDefault();},true);
 if(paneles[location.hash.slice(1)])pestana=location.hash.slice(1);
 render();
+/* ---------- Guía con lupa (solo página invitada): se muestra sola en 3 días distintos; luego, con el botón «Ver la guía» ---------- */
+if(INV){
+  const VECES=3,TOUR=[
+    {t:'Hola ♡',x:'Te muestro en un minuto cómo funciona tu página. Toca «Comenzar» y luego «Siguiente» para avanzar.'},
+    {p:'fuerza',s:'.pestanas',t:'Tres pestañas',x:'<b>Fuerza y movilidad</b>: tu rutina del gimnasio. <b>Nutrición</b>: cuánto y qué comer. <b>Porciones</b>: cómo medir tu plato con la mano.'},
+    {p:'fuerza',s:'#p-fuerza .nu-dia',t:'Cada día empieza aquí',x:'Elige qué tienes <b>hoy</b> y <b>mañana</b> (gimnasio, descanso o correr). Con eso se ajustan tu rutina y tu comida. Aquí también anotas tu peso.'},
+    {p:'fuerza',s:'#p-fuerza .fz-hoy',t:'Lo que te toca hoy',x:'La rutina del día y por qué te toca. Toca <b>«Ver la rutina»</b> y, al terminar, <b>«Marcar como hecha hoy»</b>.'},
+    {p:'fuerza',s:'#p-fuerza > article:nth-of-type(3)',t:'Tu semana',x:'Se llena sola cuando marcas una rutina como hecha. La meta: 3 días de gimnasio, 2 de core, 2 de movilidad y 1 de estiramiento.'},
+    {p:'fuerza',s:'#fz-rutina .fz-ej',t:'Cada ejercicio, dibujado',x:'Cómo empieza y cómo termina el movimiento, con series, repeticiones y en qué fijarte. Arriba de la lista puedes cambiar de rutina.'},
+    {p:'fuerza',s:'#p-fuerza .nu-dia .info',t:'Los «?» te explican',x:'Si algo no se entiende, toca el <b>?</b> que está junto al título y aparece la explicación.'},
+    {p:'nutri',s:'#p-nutri .nu-hoy',t:'Cuánto comer hoy',x:'Lo que pide tu día, en porciones de carbohidrato, proteína y grasa. Cambia si eliges otro tipo de día.'},
+    {p:'nutri',s:'#nu-menu',t:'Tu menú de la semana',x:'Un plato para cada comida, ya con tus cantidades. Cambia cada lunes; si un plato no te provoca, toca <b>«Otra opción»</b>.'},
+    {p:'nutri',s:'#p-nutri .nu-meta',t:'Tu meta: 48–49 kg',x:'Pésate 2 o 3 veces por semana, en ayunas. Aquí ves cuánto te falta y si bajas a un buen ritmo.'},
+    {p:'porciones',s:'#p-porciones > article',t:'¿Cuánto es una porción?',x:'Aquí aprendes a armar tu plato y a medir con la mano: <b>puño</b> = carbohidrato, <b>palma</b> = proteína, <b>pulgar</b> = grasa.'},
+    {t:'¡Lista! ♡',x:''}];
+  const n0=+leer('tour_n',0),dia0=leer('tour_dia','');
+  let paso=0,cap,luz,globo,real,escalado=null;
+  const quitarZoom=()=>{if(escalado){escalado.style.transform='';escalado.style.transition='';escalado=null;}};
+  function cerrar(){quitarZoom();cap.remove();document.documentElement.classList.remove('tour-on');removeEventListener('resize',colocar);
+    const n=+leer('tour_n',0)+(real?1:0);if(real){guardar('tour_n',n);guardar('tour_dia',hoyLocal);}
+    pestana='fuerza';guardar('tab',pestana);render();scrollTo(0,0);}
+  function colocar(){
+    const P=TOUR[paso],el=P.s&&document.querySelector(P.s),bh=globo.offsetHeight,W=innerWidth,H=innerHeight,top0=document.getElementById('barra').getBoundingClientRect().bottom;
+    globo.classList.remove('arriba','abajo');
+    if(!el){luz.style.cssText=`left:${W/2}px;top:${H/2}px;width:0;height:0;border-radius:50%`;globo.style.cssText=`left:${Math.max(12,(W-globo.offsetWidth)/2)}px;top:${Math.max(12,(H-bh)/2)}px`;return;}
+    const r=el.getBoundingClientRect(),pad=8,chico=r.width<120;
+    let x=r.left-pad,y=Math.max(r.top-pad,P.s==='.pestanas'?r.top-pad:top0+4),w=r.width+pad*2,h=Math.min(r.bottom+pad,H-8)-y;
+    if(chico){const c=Math.max(w,h)+14;x=r.left+r.width/2-c/2;y=r.top+r.height/2-c/2;w=h=c;}else{const x2=Math.min(x+w,W-5);x=Math.max(5,x);w=x2-x;}
+    const abajo=H-(y+h),arriba=y-12;let gy,cls;
+    if(abajo>=bh+22){gy=y+h+16;cls='abajo';}else if(arriba>=bh+22){gy=y-bh-16;cls='arriba';}else{h=Math.max(80,H-bh-28-y);gy=y+h+16;cls='abajo';}
+    luz.style.cssText=`left:${x}px;top:${y}px;width:${w}px;height:${h}px;border-radius:${chico?'50%':'18px'}`;
+    const gw=globo.offsetWidth,gx=Math.min(Math.max(12,x+w/2-gw/2),W-gw-12);
+    globo.style.cssText=`left:${gx}px;top:${gy}px;--flecha:${Math.min(Math.max(22,x+w/2-gx),gw-22)}px`;globo.classList.add(cls);}
+  function mostrar(i){
+    paso=i;const P=TOUR[i];quitarZoom();
+    if(P.p&&P.p!==pestana){pestana=P.p;render();}
+    const el=P.s&&document.querySelector(P.s);
+    if(el){const r=el.getBoundingClientRect(),top0=document.getElementById('barra').offsetHeight+16;
+      if(P.s!=='.pestanas'){const alto=r.height>innerHeight*.5;scrollTo(0,alto?r.top+scrollY-top0:r.top+scrollY-(innerHeight-r.height)/2+(r.height<60?0:40));}
+      else scrollTo(0,0);
+      if(r.width<360&&r.height<160&&!matchMedia('(prefers-reduced-motion: reduce)').matches){escalado=el;el.style.transition='transform .35s ease';el.style.transform='scale(1.06)';}}
+    const ult=i===TOUR.length-1,vez=+leer('tour_n',0)+(real?1:0),quedan=VECES-vez;
+    const fin=ult?(real&&quedan>0?`Te la volveré a mostrar ${quedan===1?'una vez más':quedan+' veces más'}, otro día, para que se te quede. `:'')+'Cuando quieras repasarla, toca <b>«Ver la guía»</b> arriba, junto al título.':'';
+    globo.innerHTML=`<button type="button" class="tg-x" aria-label="Cerrar la guía">×</button>
+      <div class="tg-pasos">${TOUR.map((_,j)=>`<i class="${j===i?'on':j<i?'ya':''}"></i>`).join('')}</div>
+      <b>${P.t}</b><p>${P.x||fin}</p>
+      <div class="tg-bot">${i?'<button type="button" class="tg-atras">Atrás</button>':'<span></span>'}<button type="button" class="tg-sig">${ult?'Entendido ♡':i?'Siguiente ›':'Comenzar ›'}</button></div>`;
+    requestAnimationFrame(()=>requestAnimationFrame(colocar));setTimeout(colocar,400);
+    globo.querySelector('.tg-sig').focus({preventScroll:true});}
+  function abrir(auto){
+    real=!!auto;
+    cap=document.createElement('div');cap.id='tour';cap.innerHTML='<div class="tg-luz"></div><div class="tg-globo" role="dialog" aria-modal="true" aria-label="Guía de tu página"></div>';
+    document.body.appendChild(cap);luz=cap.firstChild;globo=cap.lastChild;document.documentElement.classList.add('tour-on');
+    cap.addEventListener('click',e=>{if(e.target.closest('.tg-x'))cerrar();else if(e.target.closest('.tg-sig'))paso<TOUR.length-1?mostrar(paso+1):cerrar();else if(e.target.closest('.tg-atras'))mostrar(paso-1);});
+    cap.addEventListener('keydown',e=>{if(e.key==='Escape')cerrar();else if(e.key==='ArrowRight'&&paso<TOUR.length-1)mostrar(paso+1);else if(e.key==='ArrowLeft'&&paso)mostrar(paso-1);});
+    addEventListener('resize',colocar);mostrar(0);}
+  const bt=document.createElement('button');bt.type='button';bt.className='tg-abrir';bt.innerHTML='<span aria-hidden="true">⌕</span> Ver la guía';bt.addEventListener('click',()=>abrir(false));
+  document.querySelector('header').appendChild(bt);
+  if(n0<VECES&&dia0!==hoyLocal)setTimeout(()=>abrir(true),700);
+}
 }
 
 /* ---------- arranque: datos en claro (local) o cifrados (web) ---------- */
