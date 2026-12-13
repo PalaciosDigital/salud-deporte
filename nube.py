@@ -34,6 +34,11 @@ def publicar(h: dict, salida: Path, llave: bytes, clave: str):
     if clave_ent:  # vista del entrenador, con su propia contraseña
         (web / "entrenador").mkdir(exist_ok=True)
         (web / "entrenador" / "index.html").write_text(renderizar(datos, clave_ent, "entrenador"))
+    clave_fn = os.environ.get("FUERZA_CLAVE")
+    if clave_fn and h.get("invitada"):  # página aparte de fuerza y nutrición, con su propia contraseña y sin datos del reloj
+        (web / "fuerza-y-nutricion").mkdir(exist_ok=True)
+        inv = {"generado": datos["generado"], "dias": [], "actividades": [], "invitada": h["invitada"]}
+        (web / "fuerza-y-nutricion" / "index.html").write_text(renderizar(inv, clave_fn, "invitada"))
     (web / ".nojekyll").write_text("")
     (web / "robots.txt").write_text("User-agent: *\nDisallow: /\n")
 
@@ -66,6 +71,22 @@ def actualizar(entrada: Path, salida: Path):
                 fallos.append(f"{nombre}: {e.__class__.__name__}")
         h["dias"][d] = resumir_dia(d, crudo)
         print(d, "ok" if not fallos else "con fallos: " + ", ".join(fallos))
+
+    # Calorías del reloj para días y actividades anteriores a que se guardaran (se completa en unas pocas pasadas)
+    faltan = sorted((d for d in h["dias"] if d >= (hoy - timedelta(days=120)).isoformat() and "kcal_total" not in h["dias"][d]), reverse=True)[:20]
+    for d in faltan:
+        try:
+            res = g.get_user_summary(d) or {}
+            h["dias"][d].update({"kcal_total": res.get("totalKilocalories"), "kcal_act": res.get("activeKilocalories"), "kcal_bmr": res.get("bmrKilocalories")})
+        except Exception:
+            break
+    if any("kcal" not in a and a["f"] >= (hoy - timedelta(days=120)).isoformat() for a in h["actividades"].values()):
+        try:
+            for a in g.get_activities_by_date((hoy - timedelta(days=120)).isoformat(), hoy.isoformat()):
+                h["actividades"][str(a["activityId"])] = resumir_actividad(a)
+        except Exception as e:
+            print("Calorías de actividades no disponibles:", e.__class__.__name__)
+    print(f"Calorías completadas en {len(faltan)} días")
 
     try:
         h["predicciones"] = resumir_predicciones(g.get_race_predictions()) or h.get("predicciones")
@@ -133,6 +154,11 @@ def agregar(archivo: Path):
     if t.exists() and t.read_text().strip().startswith(("http", "webcal")):
         h["tp_ical"] = t.read_text().strip()
         cambios.append("TrainingPeaks")
+    for nombre in ("nutricion", "invitada"):  # plan de la nutricionista y datos de la página de fuerza y nutrición
+        f = carpeta / f"{nombre}.json"
+        if f.exists():
+            h[nombre] = json.loads(f.read_text())
+            cambios.append(nombre)
     local = Path(os.environ.get("SALUD_LOCAL", "")) / "datos" / "actividades.json"
     if local.exists():
         n = 0

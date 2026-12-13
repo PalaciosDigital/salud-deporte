@@ -67,6 +67,9 @@ def resumir_dia(fecha, d):
         "bb_carga": g(d, "body_battery", 0, "charged"),
         "estres": res.get("averageStressLevel") if (res.get("averageStressLevel") or -1) >= 0 else None,
         "pasos": res.get("totalSteps"),
+        "kcal_total": res.get("totalKilocalories"),
+        "kcal_act": res.get("activeKilocalories"),
+        "kcal_bmr": res.get("bmrKilocalories"),
         "prep": rd.get("score"),
         "prep_nivel": rd.get("level"),
         "prep_frase": rd.get("feedbackShort"),
@@ -116,6 +119,9 @@ def resumir_actividad(a):
         "np": r(a.get("normPower"), 0),
         "cadencia": r(a.get("averageRunningCadenceInStepsPerMinute"), 0),
         "zonas": [r((a.get(f"hrTimeInZone_{i}") or 0) / 60, 1) for i in range(1, 6)],
+        "kcal": r(a.get("calories"), 0),
+        "kcal_bmr": r(a.get("bmrCalories"), 0),
+        "agua": r(a.get("waterEstimated"), 0),  # sudor estimado (ml)
     }
 
 
@@ -127,7 +133,7 @@ def resumir_predicciones(pred):
     return {k: pred.get(k) for k in ["time5K", "time10K", "timeHalfMarathon", "timeMarathon"]}
 
 
-EXTRAS = ("umbrales", "plan", "marcas", "segmentos", "laboral", "zonas_fc")  # datos opcionales que también lee la plantilla
+EXTRAS = ("umbrales", "plan", "marcas", "segmentos", "laboral", "zonas_fc", "nutricion")  # datos opcionales que también lee la plantilla
 
 
 def paquete(dias: dict, actividades: dict, predicciones, **extra) -> dict:
@@ -183,6 +189,8 @@ def laboral_para_entrenador(lab):
 def renderizar(datos: dict, contrasena=None, vista: str = "atleta") -> str:
     plantilla = (BASE / "tablero_plantilla.html").read_text()
     datos = {**datos, "vista": vista}
+    if vista == "entrenador":
+        datos.pop("nutricion", None)  # el plan de la nutricionista es solo para el atleta
     if vista == "entrenador" and datos.get("laboral"):
         datos["laboral"] = laboral_para_entrenador(datos["laboral"])
     if contrasena:
